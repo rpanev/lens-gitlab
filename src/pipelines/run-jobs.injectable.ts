@@ -3,10 +3,10 @@ import { observable, runInAction } from "mobx";
 import { z } from "zod";
 import { type GlabProblem, glabProblemOf } from "./glab-problems";
 import { glabInjectable } from "./glab.injectable";
-import { isFinished, type RunJob, type RunStep } from "./run-jobs";
+import { type RunJob, type RunStep } from "./run-jobs";
 import { liveCheckSeconds } from "./track-activity.injectable";
 import { urlOnHost } from "./browser-url";
-import { runStateOf } from "./pipeline";
+import { isSettledStatus, runStateOf } from "./pipeline";
 
 export type RunJobsState =
   | { readonly status: "loading" }
@@ -69,10 +69,14 @@ export const runJobsInjectable = getInjectable2({
       let lastStatus: string | undefined;
       const id = encodeURIComponent(project);
 
+      // A pipeline waiting on a manual job has jobs created behind that gate, which wait as long as it does.
       const finished = () => {
         const current = state.get();
 
-        return current.status === "loaded" && current.jobs.every(isFinished);
+        return (
+          current.status === "loaded" &&
+          (current.jobs.every((job) => isSettledStatus(job.status)) || lastStatus?.startsWith("manual/") === true)
+        );
       };
 
       const waitsForUser = () => {

@@ -1,5 +1,5 @@
 import { getInjectable2 } from "@k8slens/injectable";
-import { action, computed, observable } from "mobx";
+import { action, computed, observable, runInAction } from "mobx";
 import { gitProjectOfUrl } from "../deployments/git-url";
 import { followedLabelOf, hostOf, isSameWatch, type WatchedRepository } from "./watched-repository";
 import { watchedRepositoriesStoreInjectable } from "./watched-repositories-store.injectable";
@@ -32,6 +32,8 @@ export const watchedRepositoryFormInjectable = getInjectable2({
       const intervalMinutes = observable.box(defaultIntervalMinutes);
       const notify = observable.box<Notify>("all");
       const editing = observable.box<WatchedRepository | undefined>(undefined, { deep: false });
+      // While a save is on its way, so Enter and a click cannot both add the same watch.
+      const submitting = observable.box(false);
 
       const draft = computed((): WatchedRepository =>
         watchOfFields({
@@ -91,7 +93,7 @@ export const watchedRepositoryFormInjectable = getInjectable2({
         },
 
         get canSubmit() {
-          return draft.get().repository !== "" && error.get() === undefined;
+          return !submitting.get() && draft.get().repository !== "" && error.get() === undefined;
         },
 
         /** A pasted project URL is split into the host and the path; a plain path is kept as typed. */
@@ -126,8 +128,14 @@ export const watchedRepositoryFormInjectable = getInjectable2({
 
           const previous = editing.get();
 
-          await (previous ? store.replace(previous, draft.get()) : store.add(draft.get()));
-          reset();
+          runInAction(() => submitting.set(true));
+
+          try {
+            await (previous ? store.replace(previous, draft.get()) : store.add(draft.get()));
+            reset();
+          } finally {
+            runInAction(() => submitting.set(false));
+          }
         },
       };
 

@@ -34,7 +34,23 @@ export interface LeadStage {
   readonly ms: number;
 }
 
-const at = (time?: string) => (time ? Date.parse(time) : undefined);
+/** A GitLab or Kubernetes timestamp as epoch milliseconds; undefined when missing or unreadable. */
+const at = (time?: string) => {
+  const ms = time ? Date.parse(time) : Number.NaN;
+
+  return Number.isFinite(ms) ? ms : undefined;
+};
+
+/**
+ * Whether one commit time is before another. GitLab keeps the committer's offset ("…+03:00"), so the
+ * strings do not sort as the times do.
+ */
+const committedBefore = (left: string, right: string) => {
+  const l = at(left);
+  const r = at(right);
+
+  return l !== undefined && r !== undefined && l < r;
+};
 
 const after = (from?: string, to?: string) => {
   const start = at(from);
@@ -285,7 +301,7 @@ export const withRollbacks = (deploys: readonly DoraDeploy[]): DoraDeploy[] => {
       const previous = ordered[index - 1];
       const current = ordered[index];
 
-      if (current.committedAt < previous.committedAt) {
+      if (committedBefore(current.committedAt, previous.committedAt)) {
         rolledBack.add(previous.id);
         rework.add(current.id);
       }
@@ -317,7 +333,7 @@ export const withHotfixes = (deploys: readonly DoraDeploy[]): DoraDeploy[] => {
           deploy.repository === fix.repository &&
           deploy.target === fix.target &&
           deploy.id !== fix.id &&
-          deploy.committedAt < fix.committedAt,
+          committedBefore(deploy.committedAt, fix.committedAt),
       )
       .sort((left, right) => seenAt(right) - seenAt(left))[0];
     const running = at(previous?.runningAt);
@@ -342,13 +358,18 @@ export const rememberDeploys = (
 
   for (const next of incoming) byId.set(next.id, mergeDeploy(byId.get(next.id), next));
 
-  return withHotfixes(withRollbacks([...byId.values()]))
+  // A rollback or a hotfix is worked out from the deploys, not observed, so it is worked out again each time.
+  const observed = [...byId.values()].map((deploy) =>
+    deploy.failure === "rollback" || deploy.failure === "hotfix" ? { ...deploy, failed: false, failure: undefined } : deploy,
+  );
+
+  return withHotfixes(withRollbacks(observed))
     .filter((deploy) => {
       const committed = at(deploy.committedAt);
 
       return committed !== undefined && now - committed < keptMs;
     })
-    .sort((left, right) => left.committedAt.localeCompare(right.committedAt))
+    .sort((left, right) => (at(left.committedAt) ?? 0) - (at(right.committedAt) ?? 0))
     .slice(-300);
 };
 

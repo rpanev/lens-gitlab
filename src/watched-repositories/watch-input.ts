@@ -1,4 +1,5 @@
 import { gitProjectOfUrl } from "../deployments/git-url";
+import { glabHostPattern } from "../pipelines/glab-http";
 import {
   checkIntervalsInMinutes,
   followedLabelOf,
@@ -12,7 +13,6 @@ export const defaultBranch = "main";
 export const defaultIntervalMinutes = 5;
 
 const projectPattern = /^[\w.-]+(?:\/[\w.-]+)+$/;
-const hostPattern = /^(?:localhost|[\w.-]+)(?::\d{1,5})?$/;
 
 /** A typed project path, or a pasted remote, as the host and path a watch stores. */
 export const projectInputOf = (raw: string, host: string): { host: string; project: string } => {
@@ -63,7 +63,7 @@ export const watchOfFields = (fields: WatchFields): WatchedRepository => {
 
 /** What is wrong with a watch that has a project, or nothing when it can be saved. */
 export const watchProblemOf = (watch: WatchedRepository): string | undefined => {
-  if (!hostPattern.test(hostOf(watch))) return "Write the host as a name, such as gitlab.com.";
+  if (!glabHostPattern.test(hostOf(watch))) return "Write the host as a name, such as gitlab.com.";
   if (!projectPattern.test(watch.repository)) return 'Write the project as "group/project".';
   if ((watch.track ?? "branch") === "branch" && watch.branch.trim() === "") return "Name a branch.";
   if (watch.tagPattern && /\s/.test(watch.tagPattern))
@@ -185,7 +185,7 @@ export const planSaveWatch = (existing: readonly WatchedRepository[], request: S
 
   const parsed = projectInputOf(request.project, request.host ?? defaultHost);
 
-  if (!hostPattern.test(parsed.host))
+  if (!glabHostPattern.test(parsed.host))
     return { action: "error", message: "Write the host as a name, such as gitlab.com." };
   if (!projectPattern.test(parsed.project))
     return { action: "error", message: 'Write the project as "group/project".' };
@@ -234,4 +234,19 @@ export const planSaveWatch = (existing: readonly WatchedRepository[], request: S
     return { action: "error", message: `${drafted.repository} ${followedLabelOf(drafted)} is already watched.` };
 
   return previous ? { action: "replace", previous, watch: drafted } : { action: "add", watch: drafted };
+};
+
+/**
+ * Why Ask AI may not save a plan, or nothing when it may. A conversation can be steered by what it
+ * reads, so it may only point glab at gitlab.com or a host this cluster already watches; a new host is
+ * added in the settings, by the user. Stopping a watch is always allowed.
+ */
+export const askAiHostProblemOf = (existing: readonly WatchedRepository[], plan: SaveWatchPlan): string | undefined => {
+  if (plan.action !== "add" && plan.action !== "replace") return undefined;
+
+  const host = hostOf(plan.watch);
+
+  if (host === defaultHost || existing.some((watch) => hostOf(watch) === host)) return undefined;
+
+  return `${host} is not a GitLab host this cluster watches yet. Add the first project on it in the GitLabOps settings; after that it can be watched from here.`;
 };

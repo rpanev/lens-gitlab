@@ -31,9 +31,9 @@ describe("changesBetween", () => {
   });
 
   it("tells a version failing CI once", () => {
-    const failed = { id: "b", label: "bbbbbbb", failedPipelines: ["build"] };
+    const failed = { id: "b", label: "bbbbbbb", settled: true, failedPipelines: ["build"] };
     const first = changesBetween(
-      reading({ newest: { id: "a", label: "aaaaaaa", failedPipelines: [] } }),
+      reading({ newest: { id: "a", label: "aaaaaaa", settled: true, failedPipelines: [] } }),
       reading({ newest: failed }),
     );
     const again = changesBetween(reading({ newest: failed }), reading({ newest: failed }));

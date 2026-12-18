@@ -2,6 +2,7 @@ import { getInjectable2 } from "@k8slens/injectable";
 import { observable, runInAction } from "mobx";
 import { watchOfKey } from "../watched-repositories/watched-repository";
 import { type GlabProblem, glabProblemOf } from "./glab-problems";
+import { isSettledStatus } from "./pipeline";
 import { trackSourcesInjectable } from "./track-sources.injectable";
 import type { LatestMergeRequest } from "./latest-merge-request";
 import type { Version, VersionRuns } from "./version";
@@ -36,7 +37,7 @@ export type TrackActivityState =
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const isUnfinished = ({ version, runs }: VersionRuns, now: number) =>
-  runs.some((run) => run.status !== "completed") ||
+  runs.some((run) => !isSettledStatus(run.status)) ||
   (runs.length === 0 && now - new Date(version.at).getTime() < awaitingRunsMinutes * 60_000);
 
 /**

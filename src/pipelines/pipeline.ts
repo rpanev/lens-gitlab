@@ -59,6 +59,12 @@ export const runStateOf = (gitlabStatus: string): { status: string; conclusion: 
   }
 };
 
+/**
+ * Whether a run or job has stopped moving by itself: completed, or waiting on someone to play a
+ * manual job. A manual gate can wait for days, so it must not keep checks live.
+ */
+export const isSettledStatus = (status: string) => status === "completed" || status === "manual";
+
 /** What names a pipeline when GitLab did not give it one. */
 export const pipelineNameOf = (source: string, name?: string | null) => {
   const named = name?.trim();

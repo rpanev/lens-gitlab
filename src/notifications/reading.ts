@@ -1,6 +1,7 @@
 import { serviceLookOf } from "../dashboard/flux-stage";
 import type { GitOpsSync } from "../deployments/gitops-syncs";
 import type { Service } from "../deployments/services";
+import { isSettledStatus } from "../pipelines/pipeline";
 import { runStatusOf } from "../pipelines/run-status";
 import type { VersionRuns } from "../pipelines/version";
 
@@ -19,8 +20,18 @@ const failedVersionOf = (service: Service) =>
 
 /** What notifications compare from one check to the next, for one watch on one cluster. */
 export interface Reading {
-  /** The newest version, and whether its CI failed, once its runs have all finished. */
-  readonly newest?: { readonly id: string; readonly label: string; readonly failedPipelines: readonly string[] };
+  /**
+   * The newest version with runs: the pipelines of it that have failed and are not running again, and
+   * whether all its runs have settled (finished, or waiting on a manual job).
+   */
+  readonly newest?: {
+    readonly id: string;
+    readonly label: string;
+    readonly settled: boolean;
+    readonly failedPipelines: readonly string[];
+    /** The failed pipelines of this version already told of, and failed since. Kept by {@link carryForward}. */
+    readonly told?: readonly string[];
+  };
   /** What fails to apply, by name, with why and the version that fails, when known. */
   readonly failing: ReadonlyMap<string, Failure>;
   /** What is being applied again, by the same names: a retry, which does not end a failure. */
@@ -42,16 +53,15 @@ export const readingOf = ({
   syncs: readonly GitOpsSync[];
   unreadable?: string;
 }): Reading => {
-  const finished = newest && newest.runs.length > 0 && newest.runs.every((run) => run.status === "completed");
-
   return {
     newest:
-      newest && finished
+      newest && newest.runs.length > 0
         ? {
             id: newest.version.id,
             label: newest.version.label,
+            settled: newest.runs.every((run) => isSettledStatus(run.status)),
             failedPipelines: newest.runs
-              .filter((run) => runStatusOf(run).color === "critical")
+              .filter((run) => run.status === "completed" && runStatusOf(run).color === "critical")
               .map((run) => run.name),
           }
         : undefined,
@@ -105,13 +115,18 @@ export const changesBetween = (previous: Reading | undefined, next: Reading): Ch
 
   if (next.unreadable && !previous.unreadable) changes.push({ kind: "unreadable", message: next.unreadable });
 
-  // A version that failed is told once: when its runs finish, or when it is first seen finished.
-  if (
-    next.newest &&
-    next.newest.failedPipelines.length > 0 &&
-    (previous.newest?.id !== next.newest.id || previous.newest.failedPipelines.length === 0)
-  )
-    changes.push({ kind: "ci-failed", label: next.newest.label, pipelines: next.newest.failedPipelines });
+  // A version's failure is told once its runs have settled, for a pipeline that was not failed when last
+  // read: a new version, a pipeline re-run that fails again, or a manual job played that fails. A manual
+  // job played beside a pipeline that already failed does not tell that failure again.
+  if (next.newest?.settled && next.newest.failedPipelines.length > 0) {
+    const before =
+      previous.newest?.id === next.newest.id
+        ? (previous.newest.told ?? (previous.newest.settled ? previous.newest.failedPipelines : []))
+        : [];
+
+    if (next.newest.failedPipelines.some((name) => !before.includes(name)))
+      changes.push({ kind: "ci-failed", label: next.newest.label, pipelines: next.newest.failedPipelines });
+  }
 
   // Newly failing, or failing on another version than before: a retry of the same one tells nothing, and
   // neither does a version known on one side only, since it cannot tell another version apart.
@@ -154,7 +169,22 @@ export const carryForward = (previous: Reading | undefined, next: Reading): Read
 
   return {
     ...next,
+    newest: next.newest && { ...next.newest, told: toldOf(previous.newest, next.newest) },
     failing: new Map([...[...previous.failing].filter(([name]) => next.retrying.has(name)), ...next.failing]),
     settled: new Map([...previous.settled, ...next.settled]),
   };
+};
+
+/**
+ * The failed pipelines of the newest version told of so far: once settled, all that failed; while not, those
+ * told before that are still failed. A pipeline running again leaves it, so failing again is told again.
+ */
+const toldOf = (previous: Reading["newest"], next: NonNullable<Reading["newest"]>): readonly string[] => {
+  if (next.settled) return next.failedPipelines;
+  if (previous?.id !== next.id) return [];
+
+  // A first reading has told nothing, but what had already failed when it was taken is not news either.
+  const told = previous.told ?? (previous.settled ? previous.failedPipelines : []);
+
+  return told.filter((name) => next.failedPipelines.includes(name));
 };

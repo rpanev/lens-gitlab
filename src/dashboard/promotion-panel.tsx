@@ -12,11 +12,54 @@ import { clusterRecordsInjectable } from "./cluster-records.injectable";
 import { Panel } from "./panel";
 import { watchOnClusterInjectable } from "./watch-on-cluster.injectable";
 
-const Column = observer(({ clusterId, name, watchKey, current }: { clusterId: string; name: string; watchKey: string; current: boolean }) => {
+interface OtherCluster {
+  readonly id: string;
+  readonly connected: boolean;
+}
+
+/**
+ * The other clusters whose reading this panel follows, with the watch it follows on each. Only clusters Lens is
+ * already connected to: connecting one from here could ask for credentials the user did not expect.
+ */
+export const otherClustersToReadOf = (
+  clusterId: string,
+  watchKey: string,
+  columns: readonly OtherCluster[],
+  productionWatches: readonly (OtherCluster & { readonly watch: WatchedRepository })[],
+) => [
+  ...columns
+    .filter((column) => column.id !== clusterId && column.connected)
+    .map((column) => ({ id: column.id, key: watchKey })),
+  ...productionWatches
+    .filter((each) => each.id !== clusterId && each.connected)
+    .map((each) => ({ id: each.id, key: watchKeyOf(each.watch) })),
+];
+
+interface ColumnProps {
+  clusterId: string;
+  name: string;
+  watchKey: string;
+  current: boolean;
+  connected: boolean;
+}
+
+const Column = observer(({ clusterId, name, watchKey, current, connected }: ColumnProps) => {
   const watchState = useInject(watchOnClusterInjectable)(clusterId, watchKey);
   const summary = watchState.summary;
   const standing = summary ? placeOf(summary.services, summary.syncs) : undefined;
   const behind = (standing?.place?.behind ?? 0) > 0;
+
+  // Another cluster is only read when Lens is already connected to it: opening this dashboard does not connect it.
+  if (!current && !connected)
+    return (
+      <Div $flex={{ direction: "vertical", gap: "xs" }} $style={{ minWidth: "9rem" }}>
+        <Span $color="textMuted">{name || "Cluster"}</Span>
+        <Span $font={{ size: "xl" }}>–</Span>
+        <Span $color="textMuted" $tooltip="Connect the cluster in Lens to compare it here">
+          not connected
+        </Span>
+      </Div>
+    );
 
   return (
     <Div $flex={{ direction: "vertical", gap: "xs" }} $style={{ minWidth: "9rem" }}>
@@ -40,7 +83,7 @@ export const PromotionPanel = observer(({ clusterId, watch, checkedAt }: { clust
   const watchKey = watchKeyOf(watch);
   const columns = records
     .filter((record) => storeOf(record.id).all?.some((each) => isSameWatch(each, watch)))
-    .map((record) => ({ id: record.id, name: record.name.get() }))
+    .map((record) => ({ id: record.id, name: record.name.get(), connected: record.isConnected.get() }))
     .sort((left, right) => byEnvironment(left.name, right.name));
 
   useEffect(() => {
@@ -65,12 +108,9 @@ export const PromotionPanel = observer(({ clusterId, watch, checkedAt }: { clust
         isProductionBranch(each.branch),
     );
 
-    return followed ? [{ id: record.id, name: record.name.get(), watch: followed }] : [];
+    return followed ? [{ id: record.id, name: record.name.get(), connected: record.isConnected.get(), watch: followed }] : [];
   });
-  const followedElsewhere = [
-    ...columns.filter((column) => column.id !== clusterId).map((column) => ({ id: column.id, key: watchKey })),
-    ...productionWatches.map((each) => ({ id: each.id, key: watchKeyOf(each.watch) })),
-  ]
+  const followedElsewhere = otherClustersToReadOf(clusterId, watchKey, columns, productionWatches)
     .map((each) => `${each.id}\n${each.key}`)
     .join("\n\n");
 
@@ -85,8 +125,12 @@ export const PromotionPanel = observer(({ clusterId, watch, checkedAt }: { clust
 
     return () => stops.forEach((stop) => stop());
   }, [watchOnCluster, followedElsewhere]);
+  const notConnectedIds = new Set(
+    [...columns, ...productionWatches].filter((each) => each.id !== clusterId && !each.connected).map((each) => each.id),
+  );
   const clusterOf = (id: string, name: string, followed: WatchedRepository, current: boolean) => {
-    const summary = watchOnCluster(id, watchKeyOf(followed)).summary;
+    const connected = !notConnectedIds.has(id);
+    const summary = connected ? watchOnCluster(id, watchKeyOf(followed)).summary : undefined;
     const standing = summary && placeOf(summary.services, summary.syncs);
 
     return {
@@ -94,7 +138,7 @@ export const PromotionPanel = observer(({ clusterId, watch, checkedAt }: { clust
       branch: isReleasesWatch(followed) ? undefined : followed.branch,
       current,
       runningId: standing?.place?.id,
-      runningLabel: standing?.place?.label,
+      runningLabel: connected ? standing?.place?.label : "not connected",
     };
   };
   const drifts =
@@ -126,6 +170,7 @@ export const PromotionPanel = observer(({ clusterId, watch, checkedAt }: { clust
               name={column.name}
               watchKey={watchKey}
               current={column.id === clusterId}
+              connected={column.connected}
             />
           ))}
         </Div>

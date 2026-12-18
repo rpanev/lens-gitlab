@@ -1,6 +1,6 @@
 {
   "name": "lens-gitlab",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "See the GitLab CI pipelines of your projects next to what each cluster runs of them: services, Flux image automation, Helm charts and GitOps syncs.",
   "keywords": [
     "lens-extension"

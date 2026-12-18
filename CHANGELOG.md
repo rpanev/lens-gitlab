@@ -4,6 +4,32 @@ What changed in each version of this extension, newest first.
 
 From 0.3.0, a version's notes are grouped the way [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) describes. Older versions stay as they were published.
 
+## 0.3.1
+
+### Changed
+
+- **DORA** remembers deploys whenever the project is followed (its dashboard, the DORA tab, or the status bar for the cluster in front), not only while the DORA tab is open.
+- **Environments** no longer connects Lens to the other clusters that watch the same project. It compares only the clusters already connected, and shows the others as *not connected*.
+
+### Fixed
+
+- A pipeline waiting on a manual job, such as a manual deploy to production, no longer keeps its project checked every 15 seconds and marked **live** for as long as it waits. A failure of the newest commit beside such a pipeline now notifies.
+- When GitLab needs you to act, such as after the GitLab CLI's sign-in expired, the banner and the status bar say so, rather than the state read before checking paused.
+- A GitLab or network error is no longer mistaken for a rate limit, an expired sign-in or single sign-on because the project's name, a commit id or a pipeline id contains 401, 404, 429 or "saml".
+- **DORA** no longer counts a newer commit as a rollback, or a deploy as rework, when the commits were made in different time zones.
+- A GitLab call that never answers stops holding every later check of that project: after 60 seconds it counts as GitLab not answering, and checks go on.
+- An update or what's-new notice of the GitLab CLI no longer makes a successful call count as failed.
+- Clicking **Play** or **Re-run failed jobs** again while the first is still being confirmed or sent no longer sends it twice. Saving a watch twice in quick succession no longer adds it twice.
+- Answers kept from GitLab are bounded, and a failed job's trace is no longer kept after it is shown, so a long-running Lens does not keep growing.
+
+### Security
+
+- The GitLab dashboard's Ask AI terminal can watch projects only on gitlab.com or on a GitLab host this cluster already watches. A first project on another host is added in the GitLabOps settings, so text the assistant reads cannot point the GitLab CLI at a server you did not choose.
+- A tag pattern can no longer freeze Lens: tags are matched without a regular expression.
+- Only a well-formed ETag from GitLab is sent back on the next request, and a GitLab host or API path that is not of the expected shape is refused before any command runs.
+- More kinds of GitLab tokens are taken out of errors shown in Lens.
+- On Windows, what goes into a GitLab CLI command (a branch, a path, an ETag) is quoted for cmd.exe, so characters such as `&`, `|` or `%` in it are passed to glab as they are rather than read by the shell. When Lens runs commands in a shell other than cmd.exe or a POSIX shell, GitLabOps runs nothing and says so.
+
 ## 0.3.0
 
 ### Added

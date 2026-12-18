@@ -20,20 +20,37 @@ export const rerunFailedJobsInjectable = getInjectable2({
     const confirm = di.inject(openModalInjectionToken.for(rerunModalKind).for(di.scopeIds))();
     const showErrorNotification = di.inject(showErrorNotificationInjectionToken)();
 
+    // What is being asked about or sent, so a second click cannot send the same request twice.
+    const underWay = new Set<string>();
+
     return () =>
       async (host: string, project: string, pipelineId: number, pipelineName: string, version: string): Promise<boolean> => {
-        if (!(await confirm(pipelineName, version))) return false;
+        const send = async () => {
+          try {
+            await glab(host, `projects/${encodeURIComponent(project)}/pipelines/${pipelineId}/retry`, "POST");
+
+            return true;
+          } catch (error) {
+            const problem = glabProblemOf(messageOf(error), project);
+
+            showErrorNotification(`Could not re-run ${pipelineName}: ${problem.title} ${problem.fix}`);
+
+            return false;
+          }
+        };
+
+        const key = `${host}\n${project}\n${pipelineId}`;
+
+        if (underWay.has(key)) return false;
+
+        underWay.add(key);
 
         try {
-          await glab(host, `projects/${encodeURIComponent(project)}/pipelines/${pipelineId}/retry`, "POST");
+          if (!(await confirm(pipelineName, version))) return false;
 
-          return true;
-        } catch (error) {
-          const problem = glabProblemOf(messageOf(error), project);
-
-          showErrorNotification(`Could not re-run ${pipelineName}: ${problem.title} ${problem.fix}`);
-
-          return false;
+          return await send();
+        } finally {
+          underWay.delete(key);
         }
       };
   },

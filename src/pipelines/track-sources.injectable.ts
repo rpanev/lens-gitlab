@@ -2,7 +2,7 @@ import { getInjectable2 } from "@k8slens/injectable";
 import { z } from "zod";
 import { hostOf, isPrereleaseTag, isReleasesWatch, tagMatches, type WatchedRepository } from "../watched-repositories/watched-repository";
 import { urlOnHost } from "./browser-url";
-import { type Glab, glabInjectable } from "./glab.injectable";
+import { type Glab, glabInjectable, readGlabJson } from "./glab.injectable";
 import { latestMergeRequestOf, type LatestMergeRequest } from "./latest-merge-request";
 import { toVersionRuns, type Version, type VersionRuns } from "./version";
 import { runsOfCommitWith, toPipeline, type GitlabPipeline, type Pipeline } from "./pipeline";
@@ -167,7 +167,11 @@ export const trackSourcesInjectable = getInjectable2({
       };
       const promise = load().then(
         (value) => {
-          remembered.set(key, { at: Date.now(), value });
+          const now = Date.now();
+
+          // An answer is only reused while fresh, so what is older is dropped rather than kept for good.
+          for (const [each, kept] of remembered) if (now - kept.at >= sharedResultFreshMs) remembered.delete(each);
+          remembered.set(key, { at: now, value });
           finish();
 
           return value;
@@ -184,8 +188,7 @@ export const trackSourcesInjectable = getInjectable2({
       return promise;
     };
 
-    const readJson = (host: string, path: string) =>
-      glab.json ? glab.json(host, path) : glab(host, path).then((body) => JSON.parse(body) as unknown);
+    const readJson = (host: string, path: string) => readGlabJson(glab, host, path);
 
     /** REST JSON, reused across clusters and not parsed again when GitLab answers 304. */
     const glabJson = (host: string, path: string) => remember(`${host}\n${path}`, () => readJson(host, path));

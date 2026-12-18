@@ -1,5 +1,6 @@
 /** Why a call of the GitLab CLI failed, as far as its output tells. */
 export type GlabCause =
+  | "unsupported-shell"
   | "not-installed"
   | "expired-sign-in"
   | "not-signed-in"
@@ -30,12 +31,13 @@ export interface GlabProblem {
 // its line, where GitLab's "404 Not Found" goes on. A missing commit or branch is a 404 too, named apart
 // from a missing project.
 const causes: readonly { cause: GlabCause; pattern: RegExp }[] = [
+  { cause: "unsupported-shell", pattern: /GitLabOps cannot quote commands for the shell/ },
   {
     cause: "not-installed",
     pattern:
       /command not found|glab: not found\s*$|not found: glab|spawn glab ENOENT|is not recognized as an internal or external command/im,
   },
-  { cause: "rate-limit", pattern: /rate limit|429/i },
+  { cause: "rate-limit", pattern: /rate limit|\b429\b/i },
   { cause: "sso", pattern: /SAML|pending approval|single sign-on/i },
   { cause: "no-ref", pattern: /404 (?:Commit|Branch|Tag|Ref) Not Found/i },
   { cause: "expired-sign-in", pattern: /invalid_token|token is expired|bad credentials|HTTP 401|\b401\b/i },
@@ -52,7 +54,7 @@ const causes: readonly { cause: GlabCause; pattern: RegExp }[] = [
 export const redactSecrets = (text: string) =>
   text
     .replace(
-      /\b(?:glpat|glptt|gldt|glrt|glsoat|gloas|glft|glcbt)-[A-Za-z0-9_-]{8,}\b|PRIVATE-TOKEN:\s*\S+|Bearer\s+[A-Za-z0-9._~+/-]+=*/gi,
+      /\b(?:glpat|glptt|gldt|glrt|glsoat|gloas|glft|glcbt|glagent|glimt|glffct|glwt)-[A-Za-z0-9_-]{8,}\b|\bGR1348941[A-Za-z0-9_-]{8,}\b|PRIVATE-TOKEN:\s*\S+|Bearer\s+[A-Za-z0-9._~+/-]+=*/gi,
       "[redacted]",
     )
     .slice(0, 2000);
@@ -71,6 +73,12 @@ export const glabProblemOf = (raw: string, project: string): GlabProblem => {
   });
 
   switch (cause) {
+    case "unsupported-shell":
+      return problem(
+        "GitLabOps cannot run the GitLab CLI safely in the shell Lens uses here.",
+        "GitLabOps supports cmd.exe on Windows and POSIX shells on macOS and Linux. Nothing was sent to GitLab.",
+        true,
+      );
     case "not-installed":
       return problem(
         "Lens cannot find the GitLab CLI (glab).",

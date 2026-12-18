@@ -78,6 +78,18 @@ export const dashboardHealthInjectable = getInjectable2({
             ].join(", ")}.`,
           };
 
+        // A problem only the user can fix, such as an expired sign-in, stops checks: what was read before
+        // would otherwise go on reading as current. A failure is still told first: it stands either way.
+        const paused = watches.find(
+          ({ state }) => state.activity.status === "loaded" && state.activity.warning?.waitsForUser,
+        );
+
+        if (paused?.state.activity.status === "loaded" && paused.state.activity.warning)
+          return {
+            state: "unreachable",
+            message: `${paused.state.activity.warning.title} ${paused.state.activity.warning.fix} Checking is paused until you check again; what is shown is from the last check.`,
+          };
+
         if (services.length === 0 && syncs.length === 0)
           return {
             state: "nothing-deployed",

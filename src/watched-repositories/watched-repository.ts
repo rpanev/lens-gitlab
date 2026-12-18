@@ -41,15 +41,37 @@ const followedOf = (watch: WatchedRepository) => {
   return watch.tagPattern ? `${releases} matching ${watch.tagPattern}` : releases;
 };
 
-/** Whether a tag matches a pattern in which "*" stands for anything, such as "v*" or "artifact-contract/v*". */
-export const tagMatches = (pattern: string | undefined, tag: string) =>
-  !pattern ||
-  new RegExp(
-    `^${pattern
-      .split("*")
-      .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-      .join(".*")}$`,
-  ).test(tag);
+/**
+ * Whether a tag matches a pattern in which "*" stands for anything, such as "v*" or "artifact-contract/v*".
+ * Matched without a regular expression: a pattern of many stars must not stall the window on a long tag.
+ */
+export const tagMatches = (pattern: string | undefined, tag: string) => {
+  if (!pattern) return true;
+
+  let p = 0;
+  let t = 0;
+  let star = -1;
+  let resumeAt = 0;
+
+  while (t < tag.length) {
+    if (p < pattern.length && pattern[p] !== "*" && pattern[p] === tag[t]) {
+      p++;
+      t++;
+    } else if (p < pattern.length && pattern[p] === "*") {
+      star = p++;
+      resumeAt = t;
+    } else if (star !== -1) {
+      p = star + 1;
+      t = ++resumeAt;
+    } else {
+      return false;
+    }
+  }
+
+  while (p < pattern.length && pattern[p] === "*") p++;
+
+  return p === pattern.length;
+};
 
 export const isSameWatch = (a: WatchedRepository, b: WatchedRepository) =>
   hostOf(a) === hostOf(b) && a.repository.toLowerCase() === b.repository.toLowerCase() && followedOf(a) === followedOf(b);

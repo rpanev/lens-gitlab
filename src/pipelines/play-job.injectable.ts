@@ -20,20 +20,37 @@ export const playManualJobInjectable = getInjectable2({
     const confirm = di.inject(openModalInjectionToken.for(playModalKind).for(di.scopeIds))();
     const showErrorNotification = di.inject(showErrorNotificationInjectionToken)();
 
+    // What is being asked about or sent, so a second click cannot send the same request twice.
+    const underWay = new Set<string>();
+
     return () =>
       async (host: string, project: string, jobId: number, jobName: string, version: string): Promise<boolean> => {
-        if (!(await confirm(jobName, version))) return false;
+        const send = async () => {
+          try {
+            await glab(host, playJobPathOf(project, jobId), "POST");
+
+            return true;
+          } catch (error) {
+            const problem = glabProblemOf(messageOf(error), project);
+
+            showErrorNotification(`Could not play ${jobName}: ${problem.title} ${problem.fix}`);
+
+            return false;
+          }
+        };
+
+        const key = `${host}\n${project}\n${jobId}`;
+
+        if (underWay.has(key)) return false;
+
+        underWay.add(key);
 
         try {
-          await glab(host, playJobPathOf(project, jobId), "POST");
+          if (!(await confirm(jobName, version))) return false;
 
-          return true;
-        } catch (error) {
-          const problem = glabProblemOf(messageOf(error), project);
-
-          showErrorNotification(`Could not play ${jobName}: ${problem.title} ${problem.fix}`);
-
-          return false;
+          return await send();
+        } finally {
+          underWay.delete(key);
         }
       };
   },

@@ -55,7 +55,9 @@ describe("glabCommand", () => {
 
     expect(command.startsWith("glab api graphql")).toBe(true);
     expect(command).toContain("pipelines(first: 100)");
-    expect(command).toContain("-f fullPath='group/app'");
+    expect(command).toContain('project(fullPath: "group/app")');
+    // No GraphQL variable: its `$` and `ID!` are what shells act on.
+    expect(command).not.toMatch(/[$!]/);
     expect(command).not.toContain(" -i ");
   });
 
