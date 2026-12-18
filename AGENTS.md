@@ -34,7 +34,7 @@ Lens serves `react`, `mobx`, `@k8slens/*` and `@lensapp/*` to this extension fro
 ## Checks
 
 - `npx tsc --noEmit -p .`, `npm test` (vitest, no network: glab and Lens are faked), `npm run build` (writes `dist/index.js`, which the running Lens hot-reloads; then read the log as the instructions README says). `.github/workflows/ci.yml` runs the same plus a dist and secret check; it cannot check compatibility with the running Lens build.
-- `npm audit`: `zod` is pinned to the version Lens bundles; do not move it to 4.x. Never `npm audit fix --force`.
+- `npm audit`: `zod` must stay at the version Lens bundles (`^4.6.7` as of this Lens build; follow the README, not a fixed major). Never `npm audit fix --force`.
 - There is no Prettier or ESLint config; do not reformat files wholesale.
 - After a Lens upgrade: re-read the instructions README, run `/lens-extension-development-sync-dependencies`, search for `@deprecated` exports in use, rebuild and check the log.
 - Audit findings and their status: `docs/audit.md`.

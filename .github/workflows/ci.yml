@@ -1,0 +1,71 @@
+# Validation only: no publishing, no release, no repository secrets, no GitLab or Kubernetes access.
+# What it cannot check: that this Lens Desktop build loads the extension. The Lens-generated
+# extension-development-instructions are not available here, so runtime compatibility with the host
+# is verified locally (see AGENTS.md), not by this workflow.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm-shrinkwrap.json
+
+      # Exactly what the lock file says, without running any package's install scripts.
+      - run: npm ci --ignore-scripts
+
+      - name: Type check
+        run: npx tsc --noEmit -p .
+
+      - name: Unit and regression tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      # Lens loads one CommonJS file that may only require what the host serves or the extension depends on.
+      - name: Validate dist/index.js
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = require("./package.json");
+            const out = fs.readFileSync("dist/index.js", "utf8");
+            const allowed = new Set([...Object.keys(pkg.dependencies), "react/jsx-runtime", "react-dom"]);
+            const required = [...new Set([...out.matchAll(/require\("([^"]+)"\)/g)].map((m) => m[1]))];
+            const refused = required.filter((name) => !allowed.has(name));
+            if (/\bimport\(/.test(out.replace(/\/\/# sourceMappingURL=.*$/m, ""))) throw new Error("dynamic import() left in dist/index.js");
+            if (refused.length) throw new Error("dist/index.js requires what Lens does not serve: " + refused.join(", "));
+            console.log("dist/index.js requires:", required.join(", "));
+          '
+
+      # Runtime dependencies only. Host-provided packages (zod, react, mobx) are pinned to the versions Lens
+      # bundles, so their advisories are reviewed in docs/audit.md rather than failing every run; anything critical fails.
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Secret scan
+        run: |
+          if git grep -nIE '\b(glpat|glptt|gldt|glrt|glsoat|gloas|glft|glcbt|glagent|glimt)-[A-Za-z0-9_-]{20,}' -- . ':!test/**'; then
+            echo "A GitLab token-like value is committed. Remove it and rotate the token." >&2
+            exit 1
+          fi

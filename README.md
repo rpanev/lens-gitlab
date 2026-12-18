@@ -24,6 +24,8 @@ Runs on macOS, Linux and Windows, with the [GitLab CLI](https://gitlab.com/gitla
 
 ## Requirements
 
+Lens 2026.11 or newer (GitLabOps 0.3.2 and later). On an older Lens, install GitLabOps 0.3.1.
+
 The pipelines are read with the [GitLab CLI](https://gitlab.com/gitlab-org/cli) (`glab`). Install it, then sign in with `glab auth login` before using the dashboard. For a GitLab you host yourself, sign in to that host (`glab auth login --hostname gitlab.example.com`) and set the same host on the watch.
 
 | Platform | Install glab |

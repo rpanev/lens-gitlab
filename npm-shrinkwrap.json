@@ -1,46 +1,46 @@
 {
   "name": "lens-gitlab",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "lens-gitlab",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/ask-ai-contracts": "^1.1.0",
-        "@k8slens/cli-contracts": "^1.0.3",
-        "@k8slens/cluster-contracts": "^2.4.0",
-        "@k8slens/details-panel-components": "^1.0.2",
-        "@k8slens/details-panel-contracts": "^1.1.0",
-        "@k8slens/drop-down-menu-items": "^1.1.3",
-        "@k8slens/electron-contracts": "^1.1.0",
-        "@k8slens/element-components": "^3.9.1",
-        "@k8slens/feature-core": "^7.5.2",
-        "@k8slens/icon": "^4.0.0",
-        "@k8slens/injectable": "^26.2.1",
-        "@k8slens/input-components": "^1.0.1",
-        "@k8slens/kubernetes-contracts": "^2.0.2",
-        "@k8slens/main-view-contracts": "^1.3.2",
-        "@k8slens/modal-components": "^1.2.0",
-        "@k8slens/modal-contracts": "^1.0.2",
-        "@k8slens/navigation-contracts": "^1.0.0",
-        "@k8slens/navigator-components": "^1.0.3",
-        "@k8slens/navigator-contracts": "^2.2.0",
-        "@k8slens/notifications-contracts": "^1.0.2",
-        "@k8slens/persistable-contracts": "^1.0.2",
-        "@k8slens/status-bar-contracts": "^1.0.2",
-        "@k8slens/stylesheet-contracts": "^1.0.0",
-        "@k8slens/subscribable": "^1.1.3",
-        "@k8slens/tab-contracts": "^1.2.0",
-        "@k8slens/table-components": "^1.0.2",
-        "@k8slens/table-contracts": "^2.0.2",
-        "@k8slens/use-inject": "^1.0.2",
+        "@k8slens/ask-ai-contracts": "^1.6.1",
+        "@k8slens/cli-contracts": "^1.0.5",
+        "@k8slens/cluster-contracts": "^2.7.2",
+        "@k8slens/details-panel-components": "^1.1.0",
+        "@k8slens/details-panel-contracts": "^1.3.0",
+        "@k8slens/drop-down-menu-items": "^1.1.6",
+        "@k8slens/electron-contracts": "^1.1.2",
+        "@k8slens/element-components": "^3.14.0",
+        "@k8slens/feature-core": "^7.5.5",
+        "@k8slens/icon": "^4.5.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/input-components": "^1.2.0",
+        "@k8slens/kubernetes-contracts": "^2.0.4",
+        "@k8slens/main-view-contracts": "^1.8.0",
+        "@k8slens/modal-components": "^1.3.0",
+        "@k8slens/modal-contracts": "^1.0.4",
+        "@k8slens/navigation-contracts": "^1.3.0",
+        "@k8slens/navigator-components": "^1.0.6",
+        "@k8slens/navigator-contracts": "^2.4.1",
+        "@k8slens/notifications-contracts": "^1.2.0",
+        "@k8slens/persistable-contracts": "^1.0.6",
+        "@k8slens/status-bar-contracts": "^1.0.4",
+        "@k8slens/stylesheet-contracts": "^1.0.2",
+        "@k8slens/subscribable": "^1.2.2",
+        "@k8slens/tab-contracts": "^1.7.0",
+        "@k8slens/table-components": "^1.3.0",
+        "@k8slens/table-contracts": "^2.3.0",
+        "@k8slens/use-inject": "^1.0.4",
         "mobx": "^6.15.0",
         "mobx-react": "^9.2.1",
         "react": "^19.2.0",
-        "zod": "^3.25.76"
+        "zod": "^4.6.7"
       },
       "devDependencies": {
         "@k8slens/package-build": "^3.0.0",
@@ -141,15 +141,18 @@
       }
     },
     "node_modules/@k8slens/ask-ai-contracts": {
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/ask-ai-contracts/-/ask-ai-contracts-1.1.0.tgz",
-      "integrity": "sha512-0Bs630MWjPgrgTLEhfoOcSiCBsTlMuunrntlmYp8cU+vZEqLDmKFtRwNqjIe4wP0I2YhHPeRsS5X6q+oPBxrGg==",
+      "version": "1.8.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/ask-ai-contracts/-/ask-ai-contracts-1.8.0.tgz",
+      "integrity": "sha512-ts11/hDkB2PTB0VI606Im9aQU2I9whZDnLsLiS85BAg6lxczVCZ2n5WK7XD+WPj7aHU/+kVM+T3p5A/g1buXnA==",
       "license": "MIT",
       "dependencies": {
+        "@k8slens/commands-contracts": "^1.2.0",
         "@k8slens/composable-responsibilities": "^5.4.2",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "@k8slens/injectable-react": "^26.0.0",
-        "react": "^19.2.0"
+        "mobx": "^6.15.0",
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/badge": {
@@ -164,96 +167,136 @@
       }
     },
     "node_modules/@k8slens/cli-contracts": {
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@k8slens/cli-contracts/-/cli-contracts-1.0.3.tgz",
-      "integrity": "sha512-hNt+1tV+zLp8YM7LbcxxceIUdcMpq334HCvadWnpCtogQl3yZHav+R3W/YItGcRnTwUkldstjSMwSNGvOLOhmA==",
+      "version": "1.0.6",
+      "resolved": "https://registry.npmjs.org/@k8slens/cli-contracts/-/cli-contracts-1.0.6.tgz",
+      "integrity": "sha512-5sgBV1WI4qXQRLamqa+6LEWIzbJ5haYor8FE5DmMJwmPY9GmA0pHBWNDQrQ4xH4NoAH+j9KE9fRdp2x7La2+lQ==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0"
+        "@k8slens/injectable": "^26.4.0"
       }
     },
     "node_modules/@k8slens/cluster-contracts": {
-      "version": "2.4.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/cluster-contracts/-/cluster-contracts-2.4.0.tgz",
-      "integrity": "sha512-rnGKR5TM83gpeuUGtDYoufl644l5RFHMMKovPNM66nRkt3azWvgLcfxbHlehRhZMovUskqudpYqpDCxIboJTSg==",
+      "version": "2.11.1",
+      "resolved": "https://registry.npmjs.org/@k8slens/cluster-contracts/-/cluster-contracts-2.11.1.tgz",
+      "integrity": "sha512-ooUKgEBPtHAvr+Ss/EeFXQaRlzslDqA1J4Eex3xzxSxgerNz++WKEVMhj4v2Raz3AkYW/Da9PLAkiXdQ1NuiyA==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.2.0",
-        "@k8slens/navigation-contracts": "^1.0.0",
-        "@k8slens/navigator-contracts": "^2.2.0",
+        "@k8slens/command-contributions-contracts": "^1.1.0",
+        "@k8slens/commands-contracts": "^1.4.0",
+        "@k8slens/drop-down-menu-contracts": "^2.6.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.0.0",
+        "@k8slens/navigation-contracts": "^1.5.0",
+        "@k8slens/navigator-contracts": "^2.7.0",
         "@k8slens/public-utilities": "^1.0.0",
         "mobx": "^6.15.0",
-        "react": "^19.2.0"
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
+      }
+    },
+    "node_modules/@k8slens/command-contributions-contracts": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/command-contributions-contracts/-/command-contributions-contracts-1.1.0.tgz",
+      "integrity": "sha512-5Zf3dg3P03g2VhTVFOU/+B//xn6fb7XzSPMrn5WeCtQALzBycSTXp5AZ08G/2wk5mwh56aUOSPd/wESix8m2fQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@k8slens/ask-ai-contracts": "^1.8.0",
+        "@k8slens/commands-contracts": "^1.2.0",
+        "@k8slens/hotbar-contracts": "^2.4.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/keyboard-shortcuts-contracts": "^1.1.0",
+        "@k8slens/public-utilities": "^1.2.1"
+      }
+    },
+    "node_modules/@k8slens/commands-contracts": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/commands-contracts/-/commands-contracts-1.4.0.tgz",
+      "integrity": "sha512-xi/Os8489CZEbaDSLHEtc32ljvoVo6RgILynsB4/QsHSTJXJ1lM0VNFK6FAnaD9pGOf5RO2ctPjiH6st2XOrMQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@k8slens/composable-responsibilities": "^5.4.5",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.0.9",
+        "@k8slens/public-utilities": "^1.2.0",
+        "mobx": "^6.15.0",
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/composable-responsibilities": {
-      "version": "5.4.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/composable-responsibilities/-/composable-responsibilities-5.4.2.tgz",
-      "integrity": "sha512-BNfj1AnhifdpqVDzpvFwqLx1visGqHxurT1CWUBaCmoNgp3ZpnvFFkXbu6w/QBFtaubJQwmbQMqXQJFS3kcoAw==",
+      "version": "5.4.6",
+      "resolved": "https://registry.npmjs.org/@k8slens/composable-responsibilities/-/composable-responsibilities-5.4.6.tgz",
+      "integrity": "sha512-E1CEmj+w8CFbrnhdXaWw4ltXFdc4JXB6gLnCamsYp7YZAiYecDqRj/WpJrkwoaeX7dwpyLbWvewMRUpSWavM+Q==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "mobx": "^6.12.4"
       }
     },
     "node_modules/@k8slens/details-panel-components": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/details-panel-components/-/details-panel-components-1.0.2.tgz",
-      "integrity": "sha512-DCtF3kKn4JYUbKKXgoihlS6xG4ZwSfB+jPAkqQyz+UvtNlmyHf0wb6fP/o26PidJjm/VvpZWtpQ6oIW1ufq/SA==",
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/details-panel-components/-/details-panel-components-1.3.0.tgz",
+      "integrity": "sha512-AGGClZa3n+nTexU4iNS1EdrpdWwSgDZJRhezX2lT8Z/wcAfloELd0BCgZKXSJbyxnIl8G5Xz4JIHBmUDhacIBQ==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/badge": "^3.0.0",
-        "@k8slens/element-components": "^3.9.0",
-        "@k8slens/icon": "^4.0.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/icon": "^4.6.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }
     },
     "node_modules/@k8slens/details-panel-contracts": {
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/details-panel-contracts/-/details-panel-contracts-1.1.0.tgz",
-      "integrity": "sha512-391Or+WzTK0aQSo1i6sNVJEOChvwQKu+1PP2DcsdF3sOsb9PS0y/51NQnWIovi3sqdORDQY+KBoFzpJ1wbBonQ==",
+      "version": "1.5.1",
+      "resolved": "https://registry.npmjs.org/@k8slens/details-panel-contracts/-/details-panel-contracts-1.5.1.tgz",
+      "integrity": "sha512-RD0XYg0x3xVGueSd0+MQFGFpdrHah/3N+n9WSzYNYrmpL9B2lRimvRXWfwEf6K4zrWAb6IGoxf7ePjT4rBxYeg==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/commands-contracts": "^1.2.0",
+        "@k8slens/composable-responsibilities": "^5.3.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
         "@k8slens/kubernetes-contracts": "^2.0.0",
-        "@k8slens/navigation-contracts": "^1.0.0",
-        "react": "^19.2.0"
+        "@k8slens/navigation-contracts": "^1.4.0",
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/drop-down-menu-contracts": {
-      "version": "2.2.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/drop-down-menu-contracts/-/drop-down-menu-contracts-2.2.2.tgz",
-      "integrity": "sha512-Nuy+erZINu5LW2yR5Bc8MNlvEYKXlLR7PoUiT1cT/iQ8xiU11JsrNO9jIuOxoGGfyYiC2D/O5zcKJqKEHhBJCg==",
+      "version": "2.6.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/drop-down-menu-contracts/-/drop-down-menu-contracts-2.6.0.tgz",
+      "integrity": "sha512-yFoDvz2Y8JVcuCfTTa91mSs93DwXd1Y9XN8CXKT+d/kK2SzSSjquL/NqQ10OSlV3FPlt+5Cl1O/4slAI7uRSUQ==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/injectable": "^26.0.0",
-        "@k8slens/injectable-react": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
         "@k8slens/public-utilities": "^1.0.0",
+        "mobx": "^6.12.4",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/drop-down-menu-items": {
-      "version": "1.1.3",
-      "resolved": "https://registry.npmjs.org/@k8slens/drop-down-menu-items/-/drop-down-menu-items-1.1.3.tgz",
-      "integrity": "sha512-jnyQA6RAjkMATZrLzDj9KepbpWdMDovGHttFrGCcmhhhSObiVIP/BlPdOTUYELdhCrc8barBZ0rqBHi33lsFNA==",
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/drop-down-menu-items/-/drop-down-menu-items-1.2.0.tgz",
+      "integrity": "sha512-Ug6uME5uKCJ5LlO/cpqaaFDANRtXjvw9YciJwIpwUp8THGtuBzgIMCd4JakGHQZ7en0BieSmuN6RusJK3f5vog==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.9.0",
-        "@k8slens/icon": "^4.0.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/icon": "^4.6.0",
+        "@k8slens/keycaps": "^1.0.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }
     },
     "node_modules/@k8slens/electron-contracts": {
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/electron-contracts/-/electron-contracts-1.1.0.tgz",
-      "integrity": "sha512-3sDgnHg81ritTH3wNXX3UUk0qbrYxSoO+yw75YGL/dgUGxuwAkqQuv5rVGA5nQ+xGPFIINeXRsULSLj3jszNcw==",
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/electron-contracts/-/electron-contracts-1.2.0.tgz",
+      "integrity": "sha512-92noIVZ6P5aQemPTDTl8c9rr2kQzG3W6AIarvlyOahD25sVSQjTo3Fre4HOVY96ISLD/IJ35aaDxlskeESmq+g==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0"
+        "@k8slens/injectable": "^26.4.0"
       }
     },
     "node_modules/@k8slens/element-component": {
@@ -267,19 +310,19 @@
       }
     },
     "node_modules/@k8slens/element-components": {
-      "version": "3.9.1",
-      "resolved": "https://registry.npmjs.org/@k8slens/element-components/-/element-components-3.9.1.tgz",
-      "integrity": "sha512-FBG2e74RLPGglFs9eUbEeNPUEUaUHKA5fgt694/EgwZ5HQQIIxhfIy/EkKQPY7NaE1iGnZpFDWLElKkggGx7eA==",
+      "version": "3.15.1",
+      "resolved": "https://registry.npmjs.org/@k8slens/element-components/-/element-components-3.15.1.tgz",
+      "integrity": "sha512-WYSQjm64PINABDIqB/0b+OkgjEQmRIXCzENoFkriE3EAdWS0DafCZDclN4pHyuXFiDdjD+OZtNgnwRfxr+km6g==",
       "license": "MIT",
       "dependencies": {
         "@floating-ui/react-dom": "^2.1.2",
-        "@k8slens/drop-down-menu-contracts": "^2.2.0",
+        "@k8slens/drop-down-menu-contracts": "^2.5.0",
         "@k8slens/element-component": "^26.0.0",
         "@k8slens/feature-core": "^7.4.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "@k8slens/public-utilities": "^1.0.0",
         "@k8slens/stylesheet-contracts": "^1.0.0",
-        "@k8slens/test-utils": "^5.3.0",
+        "@k8slens/test-utils": "^5.4.0",
         "@k8slens/use-inject": "^1.0.0",
         "lodash": "^4.17.21",
         "mobx": "^6.12.4",
@@ -290,14 +333,14 @@
     },
     "node_modules/@k8slens/element-components/stubs/test-utils": {},
     "node_modules/@k8slens/feature-core": {
-      "version": "7.5.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/feature-core/-/feature-core-7.5.2.tgz",
-      "integrity": "sha512-vOpr/bPBGRTL52D/PRLG5huJxDI7pCgnDFu2EHYMIhkv2ABdiw1z+BTBateGEz68o4mikJFxb1RfR1PXJmTQvg==",
+      "version": "7.6.1",
+      "resolved": "https://registry.npmjs.org/@k8slens/feature-core/-/feature-core-7.6.1.tgz",
+      "integrity": "sha512-aMuBE88gMfw+YZBPEMcnRDne2SciFKI5g2i0Dfdm2tAxVECSEwNmAPXznR/HiAZ8fKjO6+VVC4eKE9ABTXPlaQ==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/fp": "^26.0.0",
-        "@k8slens/injectable": "^26.0.0",
-        "@k8slens/injectable-extension-for-mobx": "^26.0.0",
+        "@k8slens/injectable": "^26.5.0",
+        "@k8slens/injectable-extension-for-mobx": "^26.1.0",
         "lodash": "^4.17.21",
         "mobx": "^6.13.5"
       }
@@ -312,22 +355,41 @@
         "type-fest": "^4.39.1"
       }
     },
-    "node_modules/@k8slens/icon": {
-      "version": "4.0.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/icon/-/icon-4.0.0.tgz",
-      "integrity": "sha512-wQW9DihwEI//qTQZGaOtUCKUjVNy37AYkrzjhXp+M3TpzxKlcMa4IFEVp18osV1DQ7UkSXiXIq+4r5dfBfC3fw==",
+    "node_modules/@k8slens/hotbar-contracts": {
+      "version": "2.4.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/hotbar-contracts/-/hotbar-contracts-2.4.0.tgz",
+      "integrity": "sha512-7Yb/5LSdQdtUyjchnEdB5uQP9559uh5mOCg4mHRT8kQGR5YKmWFQpaMDsoZYkD4jB3JP1cMJtCynFd0iRCnhHA==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.9.0",
+        "@k8slens/commands-contracts": "^1.2.0",
+        "@k8slens/composable-responsibilities": "^5.2.0",
+        "@k8slens/drop-down-menu-contracts": "^2.6.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
+        "@k8slens/persistable-contracts": "^1.1.0",
+        "@k8slens/public-utilities": "^1.2.1",
+        "mobx": "^6.15.0",
+        "mobx-react": "^9.2.1",
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
+      }
+    },
+    "node_modules/@k8slens/icon": {
+      "version": "4.7.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/icon/-/icon-4.7.0.tgz",
+      "integrity": "sha512-QwBxY9UM6ic1dK1Cfexxk5+Cmnmeo2oGsujbjW6b6V0kniQTE/6U1C8cA+fsOO4EtJn4ArwF7ZLSaK4/N49zpA==",
+      "license": "MIT",
+      "dependencies": {
+        "@k8slens/element-components": "^3.15.0",
         "lodash": "^4.17.21",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }
     },
     "node_modules/@k8slens/injectable": {
-      "version": "26.2.1",
-      "resolved": "https://registry.npmjs.org/@k8slens/injectable/-/injectable-26.2.1.tgz",
-      "integrity": "sha512-MoP7qAw95a6JySM9iQtMCUBDs5YplL32bk+iyiNyVs1nlhmocAkUSJ1JlJVGW4/sH4N1euf9RiFgU4oK5iddig==",
+      "version": "26.5.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/injectable/-/injectable-26.5.0.tgz",
+      "integrity": "sha512-RgNjpUpcHo9vmw4Ozq/venKSvlzZHgw8ufNbU36LUz/YPs+hIqH/+3bAblk53JAwe6E2EAlxPMFpSBDG7n5aGA==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/fp": "^26.0.0",
@@ -335,25 +397,25 @@
       }
     },
     "node_modules/@k8slens/injectable-extension-for-mobx": {
-      "version": "26.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/injectable-extension-for-mobx/-/injectable-extension-for-mobx-26.0.2.tgz",
-      "integrity": "sha512-rfz2ZSNkRYsU+f+FiGAnIUsbRwBANi+vHl6fOREC8zxXhDqpT5D7GD1MMX3vxB8BN0WCV5ckOv4LFUMY+canmQ==",
+      "version": "26.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/injectable-extension-for-mobx/-/injectable-extension-for-mobx-26.1.0.tgz",
+      "integrity": "sha512-GjesMkFB4FWtEd62adeYivdXvFGHYp5hAZrAMdXeRWNkUyGIJAWob5Z5XBk+AzejV3Teb6AshuXyf5LFdiVHDg==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/fp": "^26.0.0",
-        "@k8slens/injectable": "^26.2.0",
+        "@k8slens/injectable": "^26.5.0",
         "lodash": "^4.17.21",
         "mobx": "^6.12.4"
       }
     },
     "node_modules/@k8slens/injectable-react": {
-      "version": "26.0.8",
-      "resolved": "https://registry.npmjs.org/@k8slens/injectable-react/-/injectable-react-26.0.8.tgz",
-      "integrity": "sha512-G3J8Fwpo8R4HwO3lRtx2gBo5cYS1lHRGY5OU6CGL8XNeiIhByL5VyERZCp7cRdBcuUbra+t8WfNHqRXga1cXUw==",
+      "version": "26.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/injectable-react/-/injectable-react-26.1.0.tgz",
+      "integrity": "sha512-sFBgYzHE2b8nZ9EhR4ngze2XbLKEqx1lhx8wFjO3B1LO+6W6oHJ0ZQVSp7FR1GsOv8IHfBsDHkbx/gTsg8cKeg==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/fp": "^26.0.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.5.0",
         "lodash": "^4.17.21",
         "mobx": "^6.12.4",
         "mobx-react": "^9.2.1",
@@ -361,79 +423,109 @@
       }
     },
     "node_modules/@k8slens/input-components": {
-      "version": "1.0.1",
-      "resolved": "https://registry.npmjs.org/@k8slens/input-components/-/input-components-1.0.1.tgz",
-      "integrity": "sha512-IpEYGeQ3hkgxjz6SIIBti5kliIhrJEcsNVVmAvtoibwH6R/UwP41vluelUSgvvWpbnOqlmczF4DAd71kP7dQyw==",
+      "version": "1.8.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/input-components/-/input-components-1.8.0.tgz",
+      "integrity": "sha512-JWBwzNhR5sWp4E7omxWlqdVO0bGEFRfoOZEHt4WWUvd+U1soWAGUZK+jmvRhZZbuMyZywvXtoOjDJDpmqfc+mA==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.8.0",
-        "@k8slens/icon": "^4.0.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/icon": "^4.7.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }
     },
-    "node_modules/@k8slens/kubernetes-contracts": {
-      "version": "2.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/kubernetes-contracts/-/kubernetes-contracts-2.0.2.tgz",
-      "integrity": "sha512-e5tZXd14qK0D29HYNbMNmNoHh2ftt/OyB2BtQvaWFOtSLlzRZ5yHUG4GJPcPJd2VAkDRXKzUIoiBeQRK9Ycupw==",
+    "node_modules/@k8slens/keyboard-shortcuts-contracts": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/keyboard-shortcuts-contracts/-/keyboard-shortcuts-contracts-1.1.0.tgz",
+      "integrity": "sha512-d5TlkIY69oGRbdi88h+WNq+HCpnneQQl+N+sxgAaJoN58BUe1R0Qd0m5x/j4T0tRpbCYxvNSw7/Rh5muHyBsXA==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/commands-contracts": "^1.2.0",
+        "@k8slens/drop-down-menu-contracts": "^2.5.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.0.9",
+        "mobx": "^6.15.0",
+        "react": "^19.2.0"
+      }
+    },
+    "node_modules/@k8slens/keycaps": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/keycaps/-/keycaps-1.0.0.tgz",
+      "integrity": "sha512-PFWgiAK7udiOtrBrdiloOHH886ogXR+ppasAZcX+xZx3UmdfpxcboKiPIL94rmvEHqxXAnmXhJ5Gl71VNl8MCA==",
+      "license": "MIT",
+      "dependencies": {
+        "@k8slens/element-components": "^3.15.0",
+        "react": "^19.2.0"
+      }
+    },
+    "node_modules/@k8slens/kubernetes-contracts": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/kubernetes-contracts/-/kubernetes-contracts-2.1.0.tgz",
+      "integrity": "sha512-uoBnyR9Jy7LxbAXrIqsocdy5Wm8Jc0iYGGVLNL4nDJ6rg1jQIPoodrs0m3CQohRH705PCUjuUF2NwvcdLE/XEg==",
+      "license": "MIT",
+      "dependencies": {
+        "@k8slens/injectable": "^26.4.0",
         "@k8slens/subscribable": "^1.0.0"
       }
     },
     "node_modules/@k8slens/main-view-contracts": {
-      "version": "1.3.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/main-view-contracts/-/main-view-contracts-1.3.2.tgz",
-      "integrity": "sha512-M4pNGEG32DsdysCiURf73EYEJxlFSHmFYJ+fSwFfVFR+vH93DaS0H7fhlfo7kqr7Q1dbrMIc2qHTd3mOgu180w==",
+      "version": "1.12.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/main-view-contracts/-/main-view-contracts-1.12.0.tgz",
+      "integrity": "sha512-PC3koWmDaMtsSskn3DqzbTNDy3SOS+7SeEBv+LUxglIQTaKNCnTKKqLJqmAZAHc/sNr7vBiHqqp493KaE8vkaw==",
       "license": "MIT",
       "dependencies": {
+        "@k8slens/commands-contracts": "^1.2.0",
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/drop-down-menu-contracts": "^2.0.0",
-        "@k8slens/injectable": "^26.0.0",
-        "@k8slens/tab-contracts": "^1.2.0",
+        "@k8slens/drop-down-menu-contracts": "^2.5.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
+        "@k8slens/tab-contracts": "^1.10.0",
         "mobx": "^6.12.4",
-        "react": "^19.2.0"
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/modal-components": {
-      "version": "1.2.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/modal-components/-/modal-components-1.2.0.tgz",
-      "integrity": "sha512-MCcJmsDK2uMPfZyihSaoalI7CGF1njLbN2Mh7I2QvJCLkK+6Db0F0q+vPNSFoPjZ0LckWctZ4toZWa0USKb2IQ==",
+      "version": "1.5.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/modal-components/-/modal-components-1.5.0.tgz",
+      "integrity": "sha512-VIka3AuC+qC0+ub284Z4TrxKz1CywWYacUv8sFU9Q9wJ4ARI9mhmFJQT08ZhHAYRo6KHC5HJdCq/OTYmHZtGCQ==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.9.0",
-        "@k8slens/input-components": "^1.0.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/input-components": "^1.5.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }
     },
     "node_modules/@k8slens/modal-contracts": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/modal-contracts/-/modal-contracts-1.0.2.tgz",
-      "integrity": "sha512-vEOb33SjnVIqSpzK5MRWIgzupxRgpH6yjCJ2K53dcI3oBk9KYLp80jB1v0eODnzmGZ5Gv4XTuFFlIEOHOW1pDA==",
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/modal-contracts/-/modal-contracts-1.1.0.tgz",
+      "integrity": "sha512-mrNe6crYHun+vfECp3V9/pW0rThJdHPN2dSC2VqloqpXyKKqQd3B1d7V65Ecimj4PhZijY+qiM1Wl/SCLA7Y9A==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
         "@k8slens/public-utilities": "^1.0.0",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/navigation-contracts": {
-      "version": "1.0.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/navigation-contracts/-/navigation-contracts-1.0.0.tgz",
-      "integrity": "sha512-SZKgQUuNUfe9p49AvbI5jRQcHust8Jgip17aN0Uoxj51I/9XW0ZR3giyuHaEABmwpAKogC2lR/PfRHjbXuxigQ==",
+      "version": "1.5.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/navigation-contracts/-/navigation-contracts-1.5.0.tgz",
+      "integrity": "sha512-HrLlWUWUOUIdomf+qlPg8HX9hCUEB4lzyiUJVc+kXbUWuZogE/EkTPY582CJpJcmqyJWJkdQXGHF3OwHdqcMJg==",
       "license": "MIT",
       "dependencies": {
+        "@k8slens/commands-contracts": "^1.2.0",
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "mobx": "^6.12.4"
       }
     },
     "node_modules/@k8slens/navigator-components": {
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@k8slens/navigator-components/-/navigator-components-1.0.3.tgz",
-      "integrity": "sha512-Ryz44OSIsoCICbQNvvQJTqLjoNkYPvg98f47dt5kDtZ1wdXOHW0dqoixxvJJIY+WsoteebUT7+6BMFYGBivYZQ==",
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/navigator-components/-/navigator-components-1.2.0.tgz",
+      "integrity": "sha512-PUGzMMgzwbJFvfUHTFgP7OTta6ZngBHdTm8qwNwSRLWIPgJpUmSkZc+aYJgjwYGgMEcksWwq5laJ4I0vsspF9Q==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/element-components": "^3.9.0",
@@ -443,27 +535,31 @@
       }
     },
     "node_modules/@k8slens/navigator-contracts": {
-      "version": "2.2.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/navigator-contracts/-/navigator-contracts-2.2.0.tgz",
-      "integrity": "sha512-ZQxL9pllrhgNvHU/SBTIb4rHpcq+9a75RfKKJPcE08dIvtV9HZPlTWIidraoa76fuZFRhTt8r6NihH9OffM4yQ==",
+      "version": "2.8.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/navigator-contracts/-/navigator-contracts-2.8.0.tgz",
+      "integrity": "sha512-Laci0uR2wtxfW20f+0x/2bnOnhb/+DINleeDeydVEYRYUsgKY0Q0+7OY7F8z8P9UL5ylu51Tys+iNu+40+ixTA==",
       "license": "MIT",
       "dependencies": {
+        "@k8slens/commands-contracts": "^1.2.0",
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/drop-down-menu-contracts": "^2.0.0",
-        "@k8slens/injectable": "^26.2.0",
-        "@k8slens/injectable-react": "^26.0.7",
-        "@k8slens/navigation-contracts": "^1.0.0",
+        "@k8slens/drop-down-menu-contracts": "^2.5.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
+        "@k8slens/navigation-contracts": "^1.4.0",
+        "@k8slens/subscribable": "^1.2.2",
         "mobx": "^6.12.4",
-        "react": "^19.2.0"
+        "react": "^19.2.0",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/notifications-contracts": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/notifications-contracts/-/notifications-contracts-1.0.2.tgz",
-      "integrity": "sha512-5AZwPLAm8nWH4tdIi+P+VjRiZKqxAWzFOCMlre2DbN/ny0aamV/OwRQY+2VwQgZDry8NrpUMIIQzktLjGKKt4g==",
+      "version": "1.3.1",
+      "resolved": "https://registry.npmjs.org/@k8slens/notifications-contracts/-/notifications-contracts-1.3.1.tgz",
+      "integrity": "sha512-egnqkqz/5lXecuqN6SLjOOcuuP4h7IKNzdrokV9VUhABIEZncaQa6FsfZp9UbeQkoRiyMMe3jDLEuLvZXteYuw==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "@k8slens/public-utilities": "^1.0.0",
         "react": "^19.2.0"
       }
@@ -973,91 +1069,96 @@
       }
     },
     "node_modules/@k8slens/persistable-contracts": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/persistable-contracts/-/persistable-contracts-1.0.2.tgz",
-      "integrity": "sha512-G2zu1rTiSMG1ssSGqK0hAXQrbuDJy+FuOF0ibwHShNeHHixuN3QFOdzVUWUE/Y46GnvBRsx1n58TDNxF5mxX5Q==",
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/persistable-contracts/-/persistable-contracts-1.1.0.tgz",
+      "integrity": "sha512-SK4V5xn+VStARzj78h+02ULSN7OisO64n5Scb/j31WSL5a8R8r7GjtdUYN1ytK+nPVrDTRHFyJ0Yeqy6hpfCng==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.3.0",
-        "@k8slens/injectable": "^26.1.0",
-        "mobx": "^6.12.4"
+        "@k8slens/injectable": "^26.4.0",
+        "mobx": "^6.12.4",
+        "zod": "^4.6.7"
       }
     },
     "node_modules/@k8slens/public-utilities": {
-      "version": "1.1.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/public-utilities/-/public-utilities-1.1.2.tgz",
-      "integrity": "sha512-2iObVp8ciChqPxLToQkpathbXajPESw4snFP1rh1SRMS401wopIMbHA+DA43/CLmfYr5cBhXYWBRmDKo4fkvCg==",
+      "version": "1.2.2",
+      "resolved": "https://registry.npmjs.org/@k8slens/public-utilities/-/public-utilities-1.2.2.tgz",
+      "integrity": "sha512-k+Xrvpe42wfvol0UzLO9wo1M8NSj2TFalBxKuoEs/bo0jrsZDFPnbLvEitSLDs+GN9KyrfewhNtQS1S5WIZrug==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/status-bar-contracts": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/status-bar-contracts/-/status-bar-contracts-1.0.2.tgz",
-      "integrity": "sha512-MouUhjYDM59Eadheki7dF4O64axGTYT8aDE1twH46OHTrIDkHuz3HdxUNXXIo6wAmawfGhUTxGlsUeyTFzgM7Q==",
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/status-bar-contracts/-/status-bar-contracts-1.1.0.tgz",
+      "integrity": "sha512-jwJK4Ay/08XiCMNYd0maEjqghSDjACNaFHbYLAujJFxnTWn3dZxOSmtCoU8Rb8Q258rYHPNNyZKez5sJb4wc9A==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
+        "mobx": "^6.15.0",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/stylesheet-contracts": {
-      "version": "1.0.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/stylesheet-contracts/-/stylesheet-contracts-1.0.0.tgz",
-      "integrity": "sha512-p5lkCqERY2UqOwNHhnqdjyw09UWZlygW40vB4NyFQpi6QmcddGFTvU2NGruS9ZSWXAcYv/ntK+3fmYuOQGhkag==",
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/@k8slens/stylesheet-contracts/-/stylesheet-contracts-1.0.3.tgz",
+      "integrity": "sha512-Gd2xbxaczYcmnMMZ32mAGXWpkGVArBVRFO0JEG/2FsvUgFznIYFW/D68ZSFuedu79w8gyGtdj6r9VEq3px+LaQ==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0"
+        "@k8slens/injectable": "^26.4.0"
       }
     },
     "node_modules/@k8slens/subscribable": {
-      "version": "1.1.3",
-      "resolved": "https://registry.npmjs.org/@k8slens/subscribable/-/subscribable-1.1.3.tgz",
-      "integrity": "sha512-nonf/zgNGatlK7f4rY33TE3ZuXtZcmcWJtgzikJ2hU47O6nJkfslKdFbk6l0eIO7aOoFT9CQ9PwhXReI19hUHw==",
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@k8slens/subscribable/-/subscribable-1.2.4.tgz",
+      "integrity": "sha512-Lj/Zr6N4o3uZlMjcOD3RgrgXgdxY4RBKtyuW4QQocfHmbaxIzq2KJDI/4lXBL0up6hiR4ld+0lqxg8WW34QnmA==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.4.0",
-        "@k8slens/injectable": "^26.1.0",
+        "@k8slens/injectable": "^26.4.0",
         "mobx": "^6.12.4"
       }
     },
     "node_modules/@k8slens/tab-contracts": {
-      "version": "1.2.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/tab-contracts/-/tab-contracts-1.2.0.tgz",
-      "integrity": "sha512-BPshUVVQy3te3KIy657azDEMzMsHTO/3MgX8nIKkqLla+2tINYwa6TFKS6/ST6h7nOY+EQ0Ztbkp6msCEAwpyw==",
+      "version": "1.10.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/tab-contracts/-/tab-contracts-1.10.0.tgz",
+      "integrity": "sha512-nXE/zewO0Vgg257hiyW+r/RgUB13DQXGT4eN0GAMe9f4TObsOuXckrfTC9ZS2zNK690u17wJJhQzrXM7+YHHgw==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.2.0",
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
         "@k8slens/public-utilities": "^1.0.0",
         "mobx": "^6.12.4",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/table-components": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/table-components/-/table-components-1.0.2.tgz",
-      "integrity": "sha512-rsx98S4z45CnaqVfHeT7JT56f2d5WEIzXP3qASLAZZV8w/bc0F4shDzCDbGKYQioyk2J/ERMVgY8a6SK2A/bQA==",
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/table-components/-/table-components-1.4.0.tgz",
+      "integrity": "sha512-yzHdxwpAvuPvaDu4Xbzqaa6ZwHKkc7+i2CdrqkehsckTfv/G1Fz2plYS5oiTXOYtVwqZVSdhBhjBCzSmBr6VWg==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.9.0",
-        "@k8slens/icon": "^4.0.0",
+        "@k8slens/element-components": "^3.15.0",
+        "@k8slens/icon": "^4.6.0",
         "react": "^19.2.0"
       }
     },
     "node_modules/@k8slens/table-contracts": {
-      "version": "2.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/table-contracts/-/table-contracts-2.0.2.tgz",
-      "integrity": "sha512-LgmuLZPk2PAAlEw5YugTz5YcbpxVGxV+neh8c3o97xZFDtRrj3CjIGM9qKqroD7+ot8DlyXn0Ele6p1/xxdYJw==",
+      "version": "2.5.0",
+      "resolved": "https://registry.npmjs.org/@k8slens/table-contracts/-/table-contracts-2.5.0.tgz",
+      "integrity": "sha512-Jn6fXrqCufmKMYCFRUkiOvbOOaQ0uYD3bxKO8uVyiayg5rjlhcGPCoFXo7qILXotcS0u3yvlr0f1/XONoePImA==",
       "license": "MIT",
       "dependencies": {
         "@k8slens/composable-responsibilities": "^5.4.0",
-        "@k8slens/injectable": "^26.0.0",
-        "@k8slens/injectable-react": "^26.0.0",
+        "@k8slens/drop-down-menu-contracts": "^2.5.0",
+        "@k8slens/injectable": "^26.4.0",
+        "@k8slens/injectable-react": "^26.1.0",
         "@k8slens/subscribable": "^1.1.0",
+        "mobx": "^6.15.0",
         "react": "^19.2.0"
       }
     },
@@ -1087,12 +1188,12 @@
       }
     },
     "node_modules/@k8slens/use-inject": {
-      "version": "1.0.2",
-      "resolved": "https://registry.npmjs.org/@k8slens/use-inject/-/use-inject-1.0.2.tgz",
-      "integrity": "sha512-oTUSrZlcGIEFmEMZtWJH325cjXiMh2rJEMxHjaAJVry0KdgVxtGAgyAgt3zw+L3WGTPkJbGucTiSMtN4smLnQw==",
+      "version": "1.0.5",
+      "resolved": "https://registry.npmjs.org/@k8slens/use-inject/-/use-inject-1.0.5.tgz",
+      "integrity": "sha512-PPhSw/sA4rKOhYDTGJYbUmTOigg2a8E6hw16WImgSq91TU5F4qIj+xmo4cpXfKvXba4isWHGEKqzP5/FK14B+w==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/injectable": "^26.0.0",
+        "@k8slens/injectable": "^26.4.0",
         "@k8slens/injectable-extension-for-mobx": "^26.0.0",
         "@k8slens/injectable-react": "^26.0.0",
         "mobx": "^6.15.0",
@@ -4449,9 +4550,9 @@
       }
     },
     "node_modules/zod": {
-      "version": "3.25.76",
-      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
-      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+      "version": "4.6.7",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
       "license": "MIT",
       "funding": {
         "url": "https://github.com/sponsors/colinhacks"

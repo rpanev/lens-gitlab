@@ -4,6 +4,20 @@ What changed in each version of this extension, newest first.
 
 From 0.3.0, a version's notes are grouped the way [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) describes. Older versions stay as they were published.
 
+## 0.3.2
+
+### Fixed
+
+- Lens 2026.11 no longer refuses to install the extension with *Declared range for "zod" (^3.25.76) is not compatible with Lens's 4.6.7*. The extension now declares the versions of zod and of the `@k8slens/*` packages that this Lens bundles.
+
+### Security
+
+- zod moves to 4.6.7, which fixes the memory exhaustion advisory for zod before 4.6.6.
+
+### Compatibility
+
+- 0.3.2 needs a Lens that bundles zod 4, such as Lens 2026.11. On an older Lens, stay on 0.3.1.
+
 ## 0.3.1
 
 ### Changed
