@@ -1,15 +1,16 @@
 {
   "name": "lens-gitlab",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "lens-gitlab",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "license": "MIT",
       "dependencies": {
         "@k8slens/ask-ai-contracts": "^1.6.1",
+        "@k8slens/badge": "^3.0.3",
         "@k8slens/cli-contracts": "^1.0.5",
         "@k8slens/cluster-contracts": "^2.7.2",
         "@k8slens/details-panel-components": "^1.1.0",
@@ -156,12 +157,12 @@
       }
     },
     "node_modules/@k8slens/badge": {
-      "version": "3.0.0",
-      "resolved": "https://registry.npmjs.org/@k8slens/badge/-/badge-3.0.0.tgz",
-      "integrity": "sha512-33oN6JuQ6XCnr4V24Awek8ht0o2nlZJprbYzq1sDWIVY80hpCTR77JMbT4mZ4AUvBEsNamOlBfC9ZlYgV5wxNA==",
+      "version": "3.0.4",
+      "resolved": "https://registry.npmjs.org/@k8slens/badge/-/badge-3.0.4.tgz",
+      "integrity": "sha512-C2/D+KUXD746RWNHQPyVi2lIk1xEEX6BIWHqAS2o4R5mzEU9UGCcWAMoGA/JK37qdoMbgOhCn98EbR5Gq+cw6w==",
       "license": "MIT",
       "dependencies": {
-        "@k8slens/element-components": "^3.9.0",
+        "@k8slens/element-components": "^3.14.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
       }

@@ -1,5 +1,5 @@
 import { getKubeResourceKind, getKubernetesApiVersion } from "@k8slens/kubernetes-contracts";
-import type { DeployResource, OwnerRef } from "./cluster-images";
+import type { DeployedCommit, DeployResource, OwnerRef } from "./cluster-images";
 import { gitProjectOfUrl } from "./git-url";
 
 export const argoprojV1alpha1 = getKubernetesApiVersion("argoproj.io/v1alpha1");
@@ -27,6 +27,7 @@ export interface ApplicationStatus {
     readonly revision?: string;
     readonly revisions?: readonly string[];
     readonly deployedAt?: string;
+    readonly deployStartedAt?: string;
   }[];
   readonly conditions?: readonly { readonly type: string; readonly message?: string }[];
 }
@@ -99,6 +100,24 @@ export const argoAppliedAt = (status: ApplicationStatus | undefined, applied?: s
 
 const isCommitId = (revision?: string) => !!revision && /^[0-9a-f]{40}$/.test(revision);
 
+/**
+ * The commits Argo CD deployed, oldest first, each at the first time its history has it deployed: a sync
+ * of a commit already deployed is not a new deploy. Argo CD keeps ten entries unless told otherwise.
+ */
+export const argoDeployedOf = (status: ApplicationStatus | undefined): DeployedCommit[] => {
+  const deployed: DeployedCommit[] = [];
+
+  for (const entry of status?.history ?? []) {
+    const commit = first(entry.revision, entry.revisions);
+
+    if (!isCommitId(commit) || !entry.deployedAt || deployed.some((each) => each.commit === commit)) continue;
+
+    deployed.push({ commit: commit!, startedAt: entry.deployStartedAt, deployedAt: entry.deployedAt });
+  }
+
+  return deployed;
+};
+
 /** The branch a target revision names; none for "HEAD" or nothing, which follow the repository's default branch. */
 const branchOf = (revision?: string) =>
   !revision || revision === "HEAD" ? undefined : revision.replace(/^refs\/heads\//, "");
@@ -136,6 +155,7 @@ export const applicationResourceOf = (application: {
     // A chart from a chart repository is at a version: what was synced, and what is to be.
     chart: fromChartRepository ? { applied: applied ?? target, attempted: target } : undefined,
     appliedAt: argoAppliedAt(application.status, applied),
+    deployed: argoDeployedOf(application.status),
   };
 };
 

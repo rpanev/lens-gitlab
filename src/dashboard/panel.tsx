@@ -10,15 +10,15 @@ interface PanelProps extends Omit<DivProps, "title"> {
 /** A framed block of the dashboard, the way Lens's own dashboards frame theirs. */
 export const Panel = ({ heading, aside, children, ...rest }: PanelProps) => (
   <Div
-    $flex={{ direction: "vertical", gap: "l" }}
-    $padding="xl"
+    $flex={{ direction: "vertical", gap: "m" }}
+    $padding="l"
     $backgroundColor="backgroundSecondary"
     $border={{ color: "borderPrimary", width: "xxs", radius: "m" }}
     {...rest}
   >
     {(heading || aside) && (
       <Div $flex={{ direction: "horizontal", gap: "m", verticalAlign: "center" }}>
-        <Span $font={{ size: "xl" }} $flexChild>
+        <Span $font={{ size: "l", bold: true }} $flexChild>
           {heading}
         </Span>
         {aside && <Span $color="textMuted">{aside}</Span>}

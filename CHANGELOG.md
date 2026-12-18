@@ -4,6 +4,22 @@ What changed in each version of this extension, newest first.
 
 From 0.3.0, a version's notes are grouped the way [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) describes. Older versions stay as they were published.
 
+## 0.4.0
+
+### Added
+
+- **DORA** looks over 7, 30 or 90 days, and over all watched projects together or one of them. Each metric shows its DORA level (Elite, High, Medium, Low) and how it moved from the period before.
+- **DORA** charts the deploys of the period a day (a week over 90 days), the failed ones in red, and lists every deploy with its lead time as a bar split into CI, Flux or Argo CD, and rollout, beside the median of each stage.
+- **Dashboard** shows one project at a time. The cards at the top, one per watched project, say how each stands (Up to date, Behind, Deploying, Failing), how many services run the latest version, what runs, CI and the last merge; click one to show it below. Until one is chosen, the one that most needs a look is shown. Every watched project is still followed, and still notifies.
+- **Dashboard** lists the services first, and its tables are as tall as their rows, with no empty space below them. The project's header links to it on GitLab.
+- **DORA** fills in deploys made while Lens was closed from Argo CD's history of an Application, reading the older commits it names from GitLab once each.
+
+### Fixed
+
+- **Behind** is no longer said of services that run the latest build when the branch's newest commit is a bot's commit that only sets the image tag (`[skip ci]`, or "roll app pods <sha>"). Such a commit builds no image; the build it rolls out is the latest. CI failing is read from the latest build too.
+- **DORA** stages add up to the lead time. A pipeline that ran on after the deploy (tests, a later stage) made CI look longer than the whole lead time and hid the Argo CD or Flux stage.
+- **DORA** counts a deploy of a bot's commit that sets the image tag (`[skip ci]`, or one naming the commit it rolls out) for the commit that was built, and drops such deploys and duplicates an earlier version remembered.
+
 ## 0.3.2
 
 ### Fixed

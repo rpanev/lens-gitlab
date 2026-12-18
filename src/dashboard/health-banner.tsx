@@ -15,7 +15,7 @@ import { dashboardHealthInjectable } from "./dashboard-health.injectable";
 
 type Color = "success" | "critical" | "notice" | "primary" | "grey60";
 
-const looks: Record<DashboardHealth["state"], { label: string; color: Color }> = {
+export const looks: Record<DashboardHealth["state"], { label: string; color: Color }> = {
   checking: { label: "Checking", color: "grey60" },
   unreachable: { label: "Unreachable", color: "notice" },
   failing: { label: "Failing", color: "critical" },
@@ -25,19 +25,19 @@ const looks: Record<DashboardHealth["state"], { label: string; color: Color }> =
   "nothing-deployed": { label: "Not deployed", color: "grey60" },
 };
 
-const HealthIcon = ({ state }: { state: DashboardHealth["state"] }) => {
+export const HealthIcon = ({ state, size = "m" }: { state: DashboardHealth["state"]; size?: "s" | "m" }) => {
   switch (state) {
     case "up-to-date":
-      return <CheckCircleIcon $size="m" $color="success" />;
+      return <CheckCircleIcon $size={size} $color="success" />;
     case "failing":
-      return <ErrorIcon $size="m" $color="critical" />;
+      return <ErrorIcon $size={size} $color="critical" />;
     case "behind":
     case "unreachable":
-      return <WarningIcon $size="m" $color="notice" />;
+      return <WarningIcon $size={size} $color="notice" />;
     case "deploying":
-      return <ScheduleIcon $size="m" $color="primary" />;
+      return <ScheduleIcon $size={size} $color="primary" />;
     default:
-      return <RemoveCircleOutlineIcon $size="m" $color="textMuted" />;
+      return <RemoveCircleOutlineIcon $size={size} $color="textMuted" />;
   }
 };
 
@@ -55,7 +55,7 @@ export const HealthBanner = observer(({ clusterId, aside, onSettings }: HealthBa
   return (
     <Div
       $flex={{ direction: "horizontal", gap: "m", verticalAlign: "center" }}
-      $padding={{ horizontal: "xl", vertical: "l" }}
+      $padding={{ horizontal: "xl", vertical: "m" }}
       $border={{ left: { width: "xs", color }, bottom: { width: "xxs", color: "grey60" } }}
     >
       <HealthIcon state={health.state} />

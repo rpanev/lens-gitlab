@@ -60,7 +60,7 @@ const Dora = observer(({ tabId }: TabProps<typeof mainViewTabHostKind>) => {
     );
   }
 
-  return <DoraPanel clusterId={tabId} watches={watched} />;
+  return <DoraPanel clusterId={tabId} />;
 });
 
 export const doraTabBunch = getTabKindInjectableBunch({

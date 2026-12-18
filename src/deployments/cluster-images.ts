@@ -73,6 +73,15 @@ export interface DeployResource extends OwnerRef {
   readonly revision?: string;
   /** When Flux or Argo CD applied the revision it is at now. */
   readonly appliedAt?: string;
+  /** For an Argo CD Application: the commits its history has deployed, oldest first. */
+  readonly deployed?: readonly DeployedCommit[];
+}
+
+/** A commit Argo CD's history has deployed, and when. */
+export interface DeployedCommit {
+  readonly commit: string;
+  readonly startedAt?: string;
+  readonly deployedAt: string;
 }
 
 /** A Git repository Flux fetches. */

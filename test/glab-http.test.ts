@@ -23,7 +23,7 @@ describe("parseGlabHttp", () => {
 describe("isNotModifiedFailure", () => {
   it("recognises glab failing the command when GitLab answers 304", () => {
     const error = new Error(
-      `Command failed: glab api -i -H 'If-None-Match: W/"311a5f9b"' --hostname 'lab.centsight.com' 'projects/centsight%2Ftools-gateway/repository/commits/demo' glab: HTTP 304`,
+      `Command failed: glab api -i -H 'If-None-Match: W/"311a5f9b"' --hostname 'lab.acme.com' 'projects/acme%2Ftools-gateway/repository/commits/demo' glab: HTTP 304`,
     );
 
     expect(isNotModifiedFailure(error)).toBe(true);

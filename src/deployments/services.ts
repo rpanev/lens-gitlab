@@ -1,4 +1,4 @@
-import type { Version } from "../pipelines/version";
+import { builtVersionsOf, type Version } from "../pipelines/version";
 import {
   type ClusterImages,
   type DeployResource,
@@ -170,6 +170,8 @@ export const servicesOf = (
   matches: ImageMatches,
   { workloads, imageSelections, deployResources, imageAutomations, helmCharts }: ClusterImages,
 ) => {
+  // A bot's commit that only sets the image tag is never an image, so a service on the build it names is not behind it.
+  const built = builtVersionsOf(versions);
   const services = new Map<
     string,
     { running?: VersionOnTrack; workloads: Workload[]; selected?: VersionOnTrack; imageSelections: ImageSelection[] }
@@ -179,7 +181,7 @@ export const servicesOf = (
 
   for (const workload of workloads) {
     for (const image of workload.images) {
-      const onBranch = versionOfImage(image, workload.revisions, versions, matches);
+      const onBranch = versionOfImage(image, workload.revisions, built, matches);
 
       if (!onBranch) continue;
 
@@ -191,7 +193,7 @@ export const servicesOf = (
   }
 
   for (const selection of imageSelections) {
-    const onBranch = versionOnTrackOf(selection.image, versions, matches);
+    const onBranch = versionOnTrackOf(selection.image, built, matches);
 
     if (!onBranch) continue;
 
@@ -205,7 +207,7 @@ export const servicesOf = (
     .map(([name, { running, workloads, selected, imageSelections }]): Service => {
       const deployer = deployerOf(workloads, deployResources);
       const newer = selected && (!running || selected.behind < running.behind) ? selected : undefined;
-      const newerVersion = newer && versions[newer.behind];
+      const newerVersion = newer && built[newer.behind];
       const selecting = newerVersion ? imageSelections.filter((each) => matches(each.image, newerVersion)) : [];
       const pushes = newer ? pushesAfter(newer, selecting, imageAutomations) : [];
 

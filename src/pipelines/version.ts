@@ -71,3 +71,22 @@ export const pipelinesPassingOf = (rows: readonly Pick<VersionRuns, "runs">[]) =
     ran: ran.length,
   };
 };
+
+/** A commit that says CI should skip it built no image: a bot's bump of an image tag or a values file. */
+export const skipsCi = (title?: string) => !!title && /\[(skip ci|ci skip|no ci|skip pipeline)\]/i.test(title);
+
+/** Commit ids a title names, as a bot names the image tag it rolls out. */
+export const shasNamedIn = (title?: string) =>
+  (title?.match(/\b[0-9a-f]{7,40}\b/g) ?? []).filter((each) => /[a-f]/.test(each) && /\d/.test(each));
+
+const rollsOut = (title: string) => /\b(bump|bumps|roll|rolls|deploy|deploys|promote|promotes|pin|pins|set|sets|update|updates)\b/i.test(title);
+
+/**
+ * A commit a bot made to set the image a deploy runs, which built nothing itself: one CI skipped, or one
+ * that rolls out a commit it names ("chore(demo): roll core-app pods a0f24da2").
+ */
+export const isImageBump = (version: Pick<Version, "title">) =>
+  skipsCi(version.title) || (rollsOut(version.title) && shasNamedIn(version.title).length > 0);
+
+/** The versions that can be an image: the bot's commits that only set one left out. */
+export const builtVersionsOf = (versions: readonly Version[]) => versions.filter((version) => !isImageBump(version));

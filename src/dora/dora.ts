@@ -1,4 +1,5 @@
 import { isStartedByVersion, type Pipeline } from "../pipelines/pipeline";
+import { skipsCi } from "../pipelines/version";
 
 /** How long a week of deploys is counted over. */
 export const doraWeekMs = 7 * 24 * 60 * 60 * 1000;
@@ -91,28 +92,63 @@ export const deployOf = (fields: Omit<DoraDeploy, "id">): DoraDeploy => ({
   rework: fields.rework,
 });
 
+const earliest = (...times: readonly (number | undefined)[]) => {
+  const known = times.filter((time): time is number => time !== undefined);
+
+  return known.length > 0 ? Math.min(...known) : undefined;
+};
+
+const span = (start?: number, end?: number) =>
+  start === undefined || end === undefined || end < start ? undefined : end - start;
+
+/**
+ * The points of a deploy, each no later than the next: the image existed by the time it was applied, and
+ * it was applied by the time it ran. A pipeline that ran on after the deploy (tests, a later stage) does
+ * not lengthen CI, and the stages add up to the lead time.
+ */
+const pointsOf = (deploy: DoraDeploy) => {
+  const running = at(deploy.runningAt);
+  const applied = earliest(at(deploy.appliedAt), running);
+  const ci = at(deploy.ciFinishedAt);
+
+  return {
+    committed: at(deploy.committedAt),
+    image: ci === undefined ? undefined : earliest(ci, applied, running),
+    applied,
+    running,
+  };
+};
+
 /**
  * commit → image (CI), image → applied (Flux or Argo CD), applied → running (rollout).
  * Once CI's end is known, the controller stage starts there, so pipeline time is not called Flux.
  */
 export const leadStagesOf = (deploy: DoraDeploy): LeadStage[] => {
   const controller: LeadStage["name"] = deploy.via === "argo" ? "Argo CD" : "Flux";
+  const { committed, image, applied, running } = pointsOf(deploy);
   const stages: LeadStage[] = [];
-  const ci = after(deploy.committedAt, deploy.ciFinishedAt);
+  const ci = span(committed, image);
 
   if (ci !== undefined) stages.push({ name: "CI", ms: ci });
 
-  const applied = after(deploy.ciFinishedAt ?? deploy.committedAt, deploy.appliedAt);
+  const applying = span(image ?? committed, applied);
 
-  if (applied !== undefined) stages.push({ name: controller, ms: applied });
+  if (applying !== undefined) stages.push({ name: controller, ms: applying });
 
-  const rolloutFrom = deploy.appliedAt ?? deploy.ciFinishedAt;
-  const rolloutTo = deploy.runningAt && deploy.runningAt !== deploy.appliedAt ? deploy.runningAt : undefined;
-  const rollout = after(rolloutFrom, rolloutTo);
+  const rollout = running !== applied ? span(applied ?? image, running) : undefined;
 
   if (rollout !== undefined) stages.push({ name: "rollout", ms: rollout });
 
   return stages;
+};
+
+/** How long the pipeline ran on after the version was applied, when it did. */
+export const pipelineRanOnOf = (deploy: DoraDeploy) => {
+  const ci = at(deploy.ciFinishedAt);
+  const { applied } = pointsOf(deploy);
+  const ranOn = span(applied, ci);
+
+  return ranOn ? ranOn : undefined;
 };
 
 /** Commit to running, when both times are known. */
@@ -150,32 +186,37 @@ const median = (values: readonly number[]) => {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 };
 
-const finishedThisWeek = (deploy: DoraDeploy, now: number) => {
-  const running = at(deploy.runningAt);
+/** Whether a time falls in the period that ends now. */
+const inPeriod = (time: number | undefined, now: number, periodMs: number) =>
+  time !== undefined && time >= now - periodMs && time <= now;
 
-  return running !== undefined && running >= now - doraWeekMs;
-};
+const finishedInPeriod = (deploy: DoraDeploy, now: number, periodMs: number) => inPeriod(at(deploy.runningAt), now, periodMs);
 
-/** Median commit → running of deploys that reached running this week. */
-export const medianLeadTimeOf = (deploys: readonly DoraDeploy[], now: number) =>
+/** Median commit → running of deploys that reached running in the period (a week unless told). */
+export const medianLeadTimeOf = (deploys: readonly DoraDeploy[], now: number, periodMs = doraWeekMs) =>
   median(
     deploys.flatMap((deploy) => {
       const lead = leadTimeOf(deploy);
 
-      return finishedThisWeek(deploy, now) && lead !== undefined ? [lead] : [];
+      return finishedInPeriod(deploy, now, periodMs) && lead !== undefined ? [lead] : [];
     }),
   );
 
-/** How many deploys a day that count is, over the week. */
-export const deploysPerDayOf = (total: number) => (total > 0 ? total / 7 : undefined);
+/** How many deploys a day that count is, over the period (a week unless told). */
+export const deploysPerDayOf = (total: number, days = 7) => (total > 0 ? total / days : undefined);
 
 const seenAt = (deploy: DoraDeploy) => at(deploy.runningAt) ?? at(deploy.appliedAt) ?? at(deploy.committedAt) ?? 0;
 
-/** Median length of one stage, for deploys that reached running this week. */
-export const medianStageOf = (deploys: readonly DoraDeploy[], now: number, name: LeadStage["name"]) =>
+/** Median length of one stage, for deploys that reached running in the period. */
+export const medianStageOf = (
+  deploys: readonly DoraDeploy[],
+  now: number,
+  name: LeadStage["name"],
+  periodMs = doraWeekMs,
+) =>
   median(
     deploys.flatMap((deploy) => {
-      if (!finishedThisWeek(deploy, now)) return [];
+      if (!finishedInPeriod(deploy, now, periodMs)) return [];
 
       const stage = leadStagesOf(deploy).find((each) => each.name === name);
 
@@ -186,9 +227,9 @@ export const medianStageOf = (deploys: readonly DoraDeploy[], now: number, name:
 /**
  * Failed deployment recovery time: the median from a deploy that needed intervention
  * to the next deploy of the same target that reached the cluster.
- * Counted when the failure or the recovery is inside the week.
+ * Counted when the failure or the recovery is inside the period.
  */
-export const medianRestoreOf = (deploys: readonly DoraDeploy[], now: number) => {
+export const medianRestoreOf = (deploys: readonly DoraDeploy[], now: number, periodMs = doraWeekMs) => {
   const byTarget = new Map<string, DoraDeploy[]>();
 
   for (const deploy of deploys) {
@@ -212,7 +253,7 @@ export const medianRestoreOf = (deploys: readonly DoraDeploy[], now: number) => 
       const restored = at(next?.runningAt) ?? at(next?.appliedAt);
 
       if (restored === undefined || restored < broke) continue;
-      if (restored < now - doraWeekMs && broke < now - doraWeekMs) continue;
+      if (!inPeriod(restored, now, periodMs) && !inPeriod(broke, now, periodMs)) continue;
 
       gaps.push(restored - broke);
     }
@@ -229,20 +270,20 @@ export interface ChangeFailure {
 
 const countedAt = (deploy: DoraDeploy) => at(deploy.runningAt) ?? at(deploy.appliedAt);
 
-/** Deploys that count this week: they reached the cluster, failed, or were unplanned rework. */
-const weekDeploysOf = (deploys: readonly DoraDeploy[], now: number) =>
-  deploys.filter((deploy) => {
-    const when = countedAt(deploy) ?? (deploy.failed || deploy.rework ? at(deploy.committedAt) : undefined);
+/** When a deploy counts: when it reached the cluster, or for one that failed or was rework before that, its commit. */
+export const deployCountedAt = (deploy: DoraDeploy) =>
+  countedAt(deploy) ?? (deploy.failed || deploy.rework ? at(deploy.committedAt) : undefined);
 
-    return when !== undefined && when >= now - doraWeekMs && (deploy.runningAt || deploy.appliedAt || deploy.failed || deploy.rework);
-  });
+/** Deploys that count in the period: they reached the cluster, failed, or were unplanned rework. */
+export const deploysInPeriodOf = (deploys: readonly DoraDeploy[], now: number, periodMs = doraWeekMs) =>
+  deploys.filter((deploy) => inPeriod(deployCountedAt(deploy), now, periodMs));
 
 /**
  * Change fail rate: the share of this week's deploys that needed immediate intervention.
  * A stalled rollout, a failed apply, a change that was rolled back, or one a hotfix replaced.
  */
-export const changeFailureOf = (deploys: readonly DoraDeploy[], now: number): ChangeFailure => {
-  const week = weekDeploysOf(deploys, now);
+export const changeFailureOf = (deploys: readonly DoraDeploy[], now: number, periodMs = doraWeekMs): ChangeFailure => {
+  const week = deploysInPeriodOf(deploys, now, periodMs);
   const failed = week.filter((deploy) => deploy.failed).length;
 
   return { failed, total: week.length, rate: week.length > 0 ? failed / week.length : undefined };
@@ -258,8 +299,12 @@ export interface DeploymentRework {
  * Deployment rework rate: the share of this week's deploys that were unplanned,
  * a rollback or a hotfix made because of a failure in production.
  */
-export const deploymentReworkOf = (deploys: readonly DoraDeploy[], now: number): DeploymentRework => {
-  const week = weekDeploysOf(deploys, now);
+export const deploymentReworkOf = (
+  deploys: readonly DoraDeploy[],
+  now: number,
+  periodMs = doraWeekMs,
+): DeploymentRework => {
+  const week = deploysInPeriodOf(deploys, now, periodMs);
   const rework = week.filter((deploy) => deploy.rework).length;
 
   return { rework, total: week.length, rate: week.length > 0 ? rework / week.length : undefined };
@@ -348,7 +393,35 @@ export const withHotfixes = (deploys: readonly DoraDeploy[]): DoraDeploy[] => {
   }));
 };
 
-/** Incoming observations folded into what was remembered, then rollbacks and hotfixes, dropping what is older than 90 days. */
+const controllerKinds = /^(Application|Kustomization|HelmRelease) /;
+
+/**
+ * One deploy seen twice, as an earlier version of the extension named the target by its Application
+ * ("Application app") where the workload's name is now used: the same version applied at the same time.
+ */
+const withoutDuplicates = (deploys: readonly DoraDeploy[]) =>
+  deploys.filter(
+    (deploy) =>
+      !controllerKinds.test(deploy.target) ||
+      !deploys.some(
+        (other) =>
+          other !== deploy &&
+          !controllerKinds.test(other.target) &&
+          other.repository === deploy.repository &&
+          other.versionId === deploy.versionId &&
+          (other.appliedAt ?? other.runningAt) === (deploy.appliedAt ?? deploy.runningAt),
+      ),
+  );
+
+/** What was remembered without a commit CI skipped or a deploy remembered twice; see rememberDeploys. */
+export const trustedDeploysOf = (deploys: readonly DoraDeploy[]) =>
+  withoutDuplicates(deploys.filter((deploy) => !skipsCi(deploy.versionTitle)));
+
+/**
+ * Incoming observations folded into what was remembered, then rollbacks and hotfixes, dropping what is
+ * older than 90 days, a commit CI skipped (it built nothing, so it is not what runs: a bot's commit that
+ * an earlier version of the extension took for the version) and a deploy remembered twice.
+ */
 export const rememberDeploys = (
   stored: readonly DoraDeploy[],
   incoming: readonly DoraDeploy[],
@@ -359,7 +432,7 @@ export const rememberDeploys = (
   for (const next of incoming) byId.set(next.id, mergeDeploy(byId.get(next.id), next));
 
   // A rollback or a hotfix is worked out from the deploys, not observed, so it is worked out again each time.
-  const observed = [...byId.values()].map((deploy) =>
+  const observed = trustedDeploysOf([...byId.values()]).map((deploy) =>
     deploy.failure === "rollback" || deploy.failure === "hotfix" ? { ...deploy, failed: false, failure: undefined } : deploy,
   );
 

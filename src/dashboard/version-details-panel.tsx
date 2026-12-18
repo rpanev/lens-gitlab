@@ -11,7 +11,6 @@ import { openVersionInjectable } from "../pipelines/open-version.injectable";
 import { pipelinesTitleOf } from "../pipelines/version";
 import { formatAge } from "./format-time-ago";
 import { selectedVersionInjectable } from "./selected-version.injectable";
-import { TableBox } from "./table-box";
 import { versionResourcesTableKind } from "./version-resources-table.injectable";
 import { watchOnClusterInjectable } from "./watch-on-cluster.injectable";
 import { PipelineCards } from "./pipeline-cards";
@@ -112,9 +111,7 @@ const VersionDetails = observer(
             ) : resources === 0 ? (
               <NoItemsDetailItem>Nothing in this cluster runs it.</NoItemsDetailItem>
             ) : (
-              <TableBox rows={resources}>
-                <Table kind={versionResourcesTableKind} params={params} />
-              </TableBox>
+              <Table kind={versionResourcesTableKind} params={params} fitsRows />
             )}
           </Section>
 

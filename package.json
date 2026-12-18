@@ -1,6 +1,6 @@
 {
   "name": "lens-gitlab",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "See the GitLab CI pipelines of your projects next to what each cluster runs of them: services, Flux image automation, Helm charts and GitOps syncs.",
   "keywords": [
     "lens-extension"
@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@k8slens/ask-ai-contracts": "^1.6.1",
+    "@k8slens/badge": "^3.0.3",
     "@k8slens/cli-contracts": "^1.0.5",
     "@k8slens/cluster-contracts": "^2.7.2",
     "@k8slens/details-panel-components": "^1.1.0",

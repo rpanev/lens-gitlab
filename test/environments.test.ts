@@ -50,18 +50,18 @@ describe("environmentDriftOf", () => {
   it("matches production to the open cluster when it follows main, master or prod", () => {
     expect(
       clusterForEnvironment("production", [
-        { name: "centsight-demo-gke", branch: "demo", current: false },
-        { name: "centsight-gke", branch: "main", current: true, runningId: "abc", runningLabel: "abc1234" },
+        { name: "acme-demo-gke", branch: "demo", current: false },
+        { name: "acme-gke", branch: "main", current: true, runningId: "abc", runningLabel: "abc1234" },
       ])?.name,
-    ).toBe("centsight-gke");
+    ).toBe("acme-gke");
     expect(clusterForEnvironment("production", [{ name: "prod-eu", branch: "release" }])?.name).toBe("prod-eu");
     expect(
       clusterForEnvironment("production", [
-        { name: "centsight-demo-gke", branch: "demo", current: true },
-        { name: "centsight-gke", branch: "master" },
+        { name: "acme-demo-gke", branch: "demo", current: true },
+        { name: "acme-gke", branch: "master" },
       ])?.name,
-    ).toBe("centsight-gke");
-    expect(clusterForEnvironment("dev", [{ name: "centsight-gke", branch: "main", current: true }])).toBeUndefined();
+    ).toBe("acme-gke");
+    expect(clusterForEnvironment("dev", [{ name: "acme-gke", branch: "main", current: true }])).toBeUndefined();
   });
 
   it("compares from the older commit to the newer", () => {
